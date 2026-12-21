@@ -20,8 +20,12 @@ import evaluatieRoutes from '../db/routes/evaluatieRoutes.js';
 
 const app = express();
 
-dotenv.config();
-await seedDatabase();
+// C3.5 Secure defaults: only reset the database when we ask for it, never in production
+if (process.env.SEED_DB === 'true' && process.env.NODE_ENV !== 'production') {
+  await seedDatabase();
+} else {
+  console.log('Seeding skipped: existing data is kept.');
+}
 
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
