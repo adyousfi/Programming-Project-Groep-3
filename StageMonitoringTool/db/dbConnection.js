@@ -40,10 +40,10 @@ const run = async () => {
     console.log('Connection has been established successfully.');
  
     //drops all the tables
-    // await sequelize.sync({ force: false });
-    // console.log('Tables have been reset and created successfully!');
+    await sequelize.sync({ force: false });
+    console.log('Tables have been reset and created successfully!');
     // //doesn't drop the tables
-    await sequelize.sync({ alter: true });
+    //await sequelize.sync({ alter: true });
  
   } catch (error) {
     console.error('Unable to connect to the database or create tables:', error);
