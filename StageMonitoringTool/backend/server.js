@@ -21,7 +21,12 @@ import evaluatieRoutes from '../db/routes/evaluatieRoutes.js';
 const app = express();
 
 dotenv.config();
-await seedDatabase();
+// C3.5 Secure defaults: only reset the database when we ask for it, never in production
+if (process.env.SEED_DB === 'true' && process.env.NODE_ENV !== 'production') {
+  await seedDatabase();
+} else {
+  console.log('Seeding skipped: existing data is kept.');
+}
 
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
@@ -58,17 +63,26 @@ app.use('/api/evaluaties', evaluatieRoutes);
 console.log('✅ eval routes mounted');
 
 
+// C3.4 Fail securely: the user gets a simple message, the details stay in the server log
 app.use((err, req, res, next) => {
+  // Known upload errors: these messages are safe to show
   if (err instanceof multer.MulterError) {
     return res.status(400).json({ msg: err.message });
   }
   if (err.message && err.message.includes('Bestandstype')) {
     return res.status(400).json({ msg: err.message });
   }
-  // Fallback for body-parser or other middleware errors
-  console.error('Globale serverfout:', err);
-  const status = err.status || 500;
-  return res.status(status).json({ msg: err.message || 'Interne serverfout' });
+
+  // Origin is not on the CORS list
+  if (err.message === 'Not allowed by CORS') {
+    return res.status(403).json({ msg: 'Toegang geweigerd.' });
+  }
+
+  // All other errors: details only in the server log, never to the user
+  console.error('Server error:', err);
+  const status = err.status >= 400 && err.status < 500 ? err.status : 500;
+  const msg = status === 500 ? 'Er ging iets mis. Probeer het later opnieuw.' : 'Ongeldig verzoek.';
+  return res.status(status).json({ msg });
 });
 
 async function start() {
