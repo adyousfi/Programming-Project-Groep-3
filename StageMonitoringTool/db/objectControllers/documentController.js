@@ -1,7 +1,7 @@
 import StageDocument from "../objectModel/stageDocument.js";
 import Stage from "../objectModel/stage.js";
 import Student from "../userModel/student.js";
-import User from "../userModel/user.js";
+import User, { ROLES } from "../userModel/user.js";
 import Bedrijf from "../objectModel/bedrijf.js";
 import Admin from "../userModel/admin.js";
 import { Op } from 'sequelize';
@@ -11,10 +11,21 @@ import { fileURLToPath } from 'url';
 import { v4 as uuidv4 } from 'uuid';
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 import { sendContractToSign, sendSignedNotification, sendDocumentUploadedToStudent } from '../../mailBot/sendMail/contractMail.js';
+import escapeHtml from '../../backend/escapeHtml.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const uploadsDir = path.join(__dirname, '..', '..', 'uploads');
+
+// B3.4 Access control: only an admin and the people of this internship can see its documents
+const canAccessStage = async (user, stageId) => {
+  if (!user) return false;
+  if (user.role === ROLES.ADMIN) return true;
+
+  const stage = await Stage.findByPk(stageId);
+  if (!stage) return false;
+  return [stage.student_id, stage.docent_id, stage.stagementor_id].includes(user.user_id);
+};
 
 // ─── Existing handlers ──────────────────────────────────────────────────────
 
@@ -118,6 +129,9 @@ export const getMyDocuments = async (req, res, next) => {
 
 export const getStageDocuments = async (req, res, next) => {
   try {
+    if (!(await canAccessStage(req.user, req.params.stageId))) {
+      return res.status(403).json({ msg: 'Geen toegang' });
+    }
     const docs = await StageDocument.findAll({
       where: { stage_id: req.params.stageId },
       order: [['createdAt', 'DESC']],
@@ -138,10 +152,12 @@ export const downloadDocument = async (req, res, next) => {
   try {
     const doc = await StageDocument.findByPk(req.params.id);
     if (!doc) return res.status(404).json({ msg: 'Document niet gevonden' });
+    if (!(await canAccessStage(req.user, doc.stage_id))) {
+      return res.status(403).json({ msg: 'Geen toegang' });
+    }
     const filePath = path.join(uploadsDir, doc.stored_name);
     if (!fs.existsSync(filePath)) return res.status(404).json({ msg: 'Bestand niet gevonden op server' });
-    res.setHeader('Content-Disposition', `attachment; filename="${doc.original_name}"`);
-    return res.sendFile(filePath);
+    return res.download(filePath, doc.original_name);
   } catch (err) {
     console.error(err);
     return res.status(500).json({ msg: 'Fout bij downloaden' });
@@ -156,8 +172,7 @@ export const downloadDocumentByToken = async (req, res, next) => {
     if (!doc) return res.status(404).send('Document niet gevonden of ongeldige token');
     const filePath = path.join(uploadsDir, doc.stored_name);
     if (!fs.existsSync(filePath)) return res.status(404).send('Bestand niet gevonden op server');
-    res.setHeader('Content-Disposition', `attachment; filename="${doc.original_name}"`);
-    return res.sendFile(filePath);
+    return res.download(filePath, doc.original_name);
   } catch (err) {
     console.error(err);
     return res.status(500).send('Fout bij downloaden');
@@ -264,11 +279,13 @@ export const getSigningPage = async (req, res, next) => {
         </div></body></html>`);
     }
 
-    const studentNaam = doc.stage?.student?.User
+    // B3.5 Output encoding: these values come from users, so we escape them before they go into the page
+    const studentNaam = escapeHtml(doc.stage?.student?.User
       ? `${doc.stage.student.User.first_name} ${doc.stage.student.User.last_name}`
-      : 'Student';
-    const bedrijfNaam = doc.stage?.bedrijf?.naam || 'Bedrijf';
-    const token = req.params.token;
+      : 'Student');
+    const bedrijfNaam = escapeHtml(doc.stage?.bedrijf?.naam || 'Bedrijf');
+    const documentNaam = escapeHtml(doc.original_name);
+    const token = encodeURIComponent(doc.signing_token); // from the database, not from the URL
     const downloadUrl = `/api/documents/download-token/${token}`;
 
     const html = `<!DOCTYPE html>
@@ -410,7 +427,7 @@ export const getSigningPage = async (req, res, next) => {
         <div class="info-box">
           <p>Student: <strong>${studentNaam}</strong></p>
           <p>Bedrijf: <strong>${bedrijfNaam}</strong></p>
-          <p>Document: <strong>${doc.original_name}</strong></p>
+          <p>Document: <strong>${documentNaam}</strong></p>
         </div>
 
         <div class="download-section">
@@ -551,7 +568,7 @@ export const getSigningPage = async (req, res, next) => {
     return res.send(html);
   } catch (err) {
     console.error('Fout bij laden signing page:', err);
-    return res.status(500).send('<h1>Serverfout</h1><p>' + (err.message || '') + '</p>');
+    return res.status(500).send('<h1>Serverfout</h1><p>Probeer het later opnieuw.</p>');
   }
 };
 
@@ -680,7 +697,7 @@ export const submitSignature = async (req, res, next) => {
     return res.status(200).json({ msg: 'Contract succesvol ondertekend' });
   } catch (err) {
     console.error('Fout bij verwerken handtekening:', err);
-    return res.status(500).json({ msg: 'Fout bij verwerken handtekening: ' + (err.message || '') });
+    return res.status(500).json({ msg: 'Fout bij verwerken handtekening' });
   }
 };
 
@@ -691,6 +708,9 @@ export const submitSignature = async (req, res, next) => {
 export const getContractStatus = async (req, res, next) => {
   try {
     const stageId = parseInt(req.params.stageId);
+    if (!(await canAccessStage(req.user, stageId))) {
+      return res.status(403).json({ msg: 'Geen toegang' });
+    }
 
     const unsigned = await StageDocument.findOne({
       where: { stage_id: stageId, type: 'contract_unsigned' },

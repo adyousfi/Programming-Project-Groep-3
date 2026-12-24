@@ -186,8 +186,8 @@ export async function renderDocumenten(container) {
                     <div class="upload-zone" id="upload-zone">
                         <div class="upload-icon">&#128194;</div>
                         <p class="upload-text">Sleep je bestand hierheen of klik om te selecteren</p>
-                        <p class="upload-subtext">PDF, DOCX — max. 10MB</p>
-                        <input type="file" id="file-input" class="upload-file-input" accept=".pdf,.doc,.docx">
+                        <p class="upload-subtext">PDF — max. 10MB</p>
+                        <input type="file" id="file-input" class="upload-file-input" accept=".pdf">
                         <button type="button" class="upload-btn" id="upload-btn">Bestand Selecteren</button>
                     </div>
 
@@ -241,11 +241,11 @@ export async function renderDocumenten(container) {
     let selectedFile = null;
 
     function validateFile(file) {
-        const allowedTypes = ['application/pdf', 'image/jpeg', 'image/png'];
+        const allowedTypes = ['application/pdf'];
         const maxSize = 10 * 1024 * 1024;
 
         if (!allowedTypes.includes(file.type)) {
-            return { valid: false, error: 'Bestandstype niet toegestaan. Alleen PDF, JPG en PNG zijn toegestaan.' };
+            return { valid: false, error: 'Bestandstype niet toegestaan. Alleen PDF is toegestaan.' };
         }
         if (file.size > maxSize) {
             return { valid: false, error: 'Bestand is te groot. Maximale grootte is 10MB.' };
