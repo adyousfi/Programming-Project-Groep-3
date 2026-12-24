@@ -428,8 +428,8 @@ export async function renderAdminDocumenten(app) {
         <div class="ad-upload-zone" id="ad-upload-zone">
           <div class="ad-upload-icon">&#128194;</div>
           <p class="ad-upload-text">Sleep je bestand hierheen of klik om te selecteren</p>
-          <p class="ad-upload-subtext">PDF, DOCX — max. 10MB</p>
-          <input type="file" id="ad-file-input" class="ad-file-input" accept=".pdf,.doc,.docx">
+          <p class="ad-upload-subtext">PDF — max. 10MB</p>
+          <input type="file" id="ad-file-input" class="ad-file-input" accept=".pdf">
         </div>
         <div class="ad-selected" id="ad-selected" style="display:none;">
           <span class="ad-selected-name" id="ad-selected-name"></span>
