@@ -11,6 +11,7 @@ import { fileURLToPath } from 'url';
 import { v4 as uuidv4 } from 'uuid';
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 import { sendContractToSign, sendSignedNotification, sendDocumentUploadedToStudent } from '../../mailBot/sendMail/contractMail.js';
+import escapeHtml from '../../backend/escapeHtml.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -278,11 +279,13 @@ export const getSigningPage = async (req, res, next) => {
         </div></body></html>`);
     }
 
-    const studentNaam = doc.stage?.student?.User
+    // B3.5 Output encoding: these values come from users, so we escape them before they go into the page
+    const studentNaam = escapeHtml(doc.stage?.student?.User
       ? `${doc.stage.student.User.first_name} ${doc.stage.student.User.last_name}`
-      : 'Student';
-    const bedrijfNaam = doc.stage?.bedrijf?.naam || 'Bedrijf';
-    const token = req.params.token;
+      : 'Student');
+    const bedrijfNaam = escapeHtml(doc.stage?.bedrijf?.naam || 'Bedrijf');
+    const documentNaam = escapeHtml(doc.original_name);
+    const token = encodeURIComponent(doc.signing_token); // from the database, not from the URL
     const downloadUrl = `/api/documents/download-token/${token}`;
 
     const html = `<!DOCTYPE html>
@@ -424,7 +427,7 @@ export const getSigningPage = async (req, res, next) => {
         <div class="info-box">
           <p>Student: <strong>${studentNaam}</strong></p>
           <p>Bedrijf: <strong>${bedrijfNaam}</strong></p>
-          <p>Document: <strong>${doc.original_name}</strong></p>
+          <p>Document: <strong>${documentNaam}</strong></p>
         </div>
 
         <div class="download-section">
@@ -565,7 +568,7 @@ export const getSigningPage = async (req, res, next) => {
     return res.send(html);
   } catch (err) {
     console.error('Fout bij laden signing page:', err);
-    return res.status(500).send('<h1>Serverfout</h1><p>' + (err.message || '') + '</p>');
+    return res.status(500).send('<h1>Serverfout</h1><p>Probeer het later opnieuw.</p>');
   }
 };
 
@@ -694,7 +697,7 @@ export const submitSignature = async (req, res, next) => {
     return res.status(200).json({ msg: 'Contract succesvol ondertekend' });
   } catch (err) {
     console.error('Fout bij verwerken handtekening:', err);
-    return res.status(500).json({ msg: 'Fout bij verwerken handtekening: ' + (err.message || '') });
+    return res.status(500).json({ msg: 'Fout bij verwerken handtekening' });
   }
 };
 
