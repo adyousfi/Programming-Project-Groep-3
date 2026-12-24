@@ -55,7 +55,7 @@ const createUser = async (req, res, next) => {
         await createUserMail(email, first_name, setupToken, role);
         return res.status(200).json({
             msg: "User created successfully",
-            data: user
+            data: await User.findByPk(user.user_id) // B3.2 without the secret fields
         });
     } catch (error) {
         console.error("Error creating user: ", error);
@@ -102,7 +102,7 @@ const updateUser = async (req, res, next) => {
 
         return res.status(200).json({
             msg: "Gebruiker succesvol bijgewerkt",
-            data: user
+            data: await User.findByPk(id) // B3.2 without the secret fields
         });
     } catch (error) {
         console.error("Error updating user: ", error);
@@ -163,7 +163,7 @@ const toggleUserActive = async (req, res, next) => {
         if (!user) return res.status(404).json({ msg: 'Gebruiker niet gevonden' });
         await user.update({ is_active: !user.is_active });
         if(user.is_active){
-            await createActivationMail(user.email, user.first_name, user.password, user.role);
+            await createActivationMail(user.email, user.first_name, user.role);
         }
         return res.status(200).json({ msg: user.is_active ? 'Account geactiveerd' : 'Account gedeactiveerd', is_active: user.is_active });
         
@@ -176,7 +176,8 @@ const toggleUserActive = async (req, res, next) => {
 const loginUser = async (req, res, next) => {
     const { email, password } = req.body;
     try {
-        const user = await User.findOne({ where: { email } });
+        // B3.2 Only the login needs the password hash
+        const user = await User.scope('withSecrets').findOne({ where: { email } });
         if (!user || !user.password || !bcrypt.compareSync(password, user.password)) {
             return res.json({ success: false, message: 'Foute login' });
         }
@@ -240,7 +241,8 @@ const logoutUser = (req, res, next) => {
 const setPassword = async (req, res) => {
     const { token, password } = req.body;
     try {
-        const user = await User.findOne({ where: { reset_token: token } });
+        // B3.2 Only this function needs the reset token
+        const user = await User.scope('withSecrets').findOne({ where: { reset_token: token } });
         if (!user || !user.reset_token_expires || user.reset_token_expires < new Date()) {
             return res.status(400).json({ success: false, message: 'Link is ongeldig of verlopen.' });
         }

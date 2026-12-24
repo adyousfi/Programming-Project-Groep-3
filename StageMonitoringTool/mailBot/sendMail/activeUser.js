@@ -1,7 +1,7 @@
 // send-test.js
 import transporter from '../mailConnection.js';
 // Dynamic mail functie op basis van jouw ROLES enum
-async function createActivationMail(userEmail, userName, userPassword, role) {
+async function createActivationMail(userEmail, userName, role) {
     let roleText = '';
     let dashboardText = 'het platform';
     let subjectText = 'Jouw account is geactiveerd!';
@@ -42,7 +42,7 @@ async function createActivationMail(userEmail, userName, userPassword, role) {
         from: '"Stage@EHB" <stageatehb@gmail.com>',
         to: userEmail,
         subject: subjectText,
-        text: `Hallo ${userName}! ${roleText} Jouw wachtwoord is: ${userPassword}. Je kan inloggen via de website.`, // Fallback
+        text: `Hallo ${userName}! ${roleText} Je kan inloggen via de website.`, // Fallback
         html: `
 <!DOCTYPE html>
 <html lang="nl">
@@ -97,10 +97,6 @@ async function createActivationMail(userEmail, userName, userPassword, role) {
                                             <tr>
                                                 <td width="30%" style="font-size: 14px; color: #718096; padding-bottom: 10px; font-weight: bold;">E-mailadres:</td>
                                                 <td style="font-size: 14px; color: #1a202c; padding-bottom: 10px;">${userEmail}</td>
-                                            </tr>
-                                            <tr>
-                                                <td width="30%" style="font-size: 14px; color: #718096; font-weight: bold;">Wachtwoord:</td>
-                                                <td style="font-size: 14px; color: #1a202c; font-family: monospace; font-size: 15px; background-color: #edf2f7; padding: 2px 6px; border-radius: 4px;">${userPassword}</td>
                                             </tr>
                                         </table>
                                     </td>

@@ -64,6 +64,13 @@ const User = sequelize.define("User", {
     },
     {
         timestamps: true,
+        // B3.2 Data minimization: never read secret fields, unless we ask for them with 'withSecrets'
+        defaultScope: {
+            attributes: { exclude: ['password', 'reset_token', 'reset_token_expires'] }
+        },
+        scopes: {
+            withSecrets: {}
+        }
     }
     
 )
