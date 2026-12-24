@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
+import helmet from 'helmet';
 import multer from 'multer';
 import dotenv from 'dotenv';
 import { run } from '../db/dbConnection.js';
@@ -28,6 +29,27 @@ if (process.env.SEED_DB === 'true' && process.env.NODE_ENV !== 'production') {
 } else {
   console.log('Seeding skipped: existing data is kept.');
 }
+// C3.1 Security headers (helmet). We use http during development, so no upgrade to https there
+const isProduction = process.env.NODE_ENV === 'production';
+const httpsUpgrade = isProduction ? [] : null;
+
+const securityHeaders = helmet({
+  contentSecurityPolicy: { directives: { 'upgrade-insecure-requests': httpsUpgrade } },
+});
+
+// The contract signing page has one inline script, so it gets its own policy (see chapter 11)
+const signingPageHeaders = helmet({
+  contentSecurityPolicy: {
+    directives: { 'script-src': ["'self'", "'unsafe-inline'"], 'upgrade-insecure-requests': httpsUpgrade },
+  },
+});
+
+app.use((req, res, next) => {
+  if (req.path.startsWith('/api/documents/sign/')) {
+    return signingPageHeaders(req, res, next);
+  }
+  return securityHeaders(req, res, next);
+});
 
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
