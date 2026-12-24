@@ -25,7 +25,9 @@ export function verifyToken(token) {
 }
 
 export default function authMiddleware(req, res, next) {
-  if (req.originalUrl.includes('/api/documents/sign') || req.originalUrl.includes('/api/documents/download-token')) {
+  // B3.4 Only these two links work without a login (they use their own secret token).
+  // We check the start of the path, so "?x=/api/documents/sign" cannot skip the login anymore
+  if (req.path.startsWith('/documents/sign/') || req.path.startsWith('/documents/download-token/')) {
     return next();
   }
 
