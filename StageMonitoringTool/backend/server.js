@@ -7,6 +7,7 @@ import { run } from '../db/dbConnection.js';
 import '../db/allimport.js';
 import seedDatabase from '../db/seedDb.js';
 import authMiddleware from './auth/authMiddleware.js';
+import securityLogger from './securityMiddleware.js';
 
 import userRoutes from '../db/routes/userRoutes.js';
 import stageRoutes from '../db/routes/stageRoutes.js';
@@ -31,7 +32,8 @@ if (process.env.SEED_DB === 'true' && process.env.NODE_ENV !== 'production') {
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
 app.use(cookieParser());
-
+// C4 Security logging (before the routes, so it sees every answer)
+app.use(securityLogger);
 app.use('/api', authMiddleware);
 
 app.use(cors({
