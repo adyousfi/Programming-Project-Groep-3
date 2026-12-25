@@ -1,3 +1,4 @@
+import escapeHtml from '../../backend/escapeHtml.js'; // B3.6 Output encoding
 import './aanvragen.css';
 import { renderBeoordelen } from './beoordelen.js';
 import { getAllAanvragen } from '../services/aanvragenService.js';
@@ -30,13 +31,13 @@ function renderKaarten(lijst) {
       <div class="sc-card">
         <div class="sc-card-body">
           <div class="sc-card-info">
-            <h2 class="sc-card-naam">${a.naam}</h2>
-            <p class="sc-card-functie">${a.functie}</p>
-            <p class="sc-card-bedrijf">${a.bedrijf.naam}</p>
-            <p class="sc-card-datum">Ingediend op: ${a.datum}</p>
-            <button class="sc-card-btn" data-id="${a.id}">${a.status === 'in_afwachting' ? 'Beoordelen' : 'Details'}</button>
+            <h2 class="sc-card-naam">${escapeHtml(a.naam)}</h2>
+            <p class="sc-card-functie">${escapeHtml(a.functie)}</p>
+            <p class="sc-card-bedrijf">${escapeHtml(a.bedrijf.naam)}</p>
+            <p class="sc-card-datum">Ingediend op: ${escapeHtml(a.datum)}</p>
+            <button class="sc-card-btn" data-id="${escapeHtml(a.id)}">${a.status === 'in_afwachting' ? 'Beoordelen' : 'Details'}</button>
           </div>
-          <span class="sc-badge sc-badge--${a.status}">${statusLabel(a.status)}</span>
+          <span class="sc-badge sc-badge--${escapeHtml(a.status)}">${escapeHtml(statusLabel(a.status))}</span>
         </div>
       </div>
     `;
@@ -96,7 +97,7 @@ export async function renderAanvragen() {
           </nav>
         </div>
         <div class="sidebar-bottom">
-          <span class="sidebar-user-name">${userName}</span>
+          <span class="sidebar-user-name">${escapeHtml(userName)}</span>
           <a href="/" class="sidebar-logout">Uitloggen</a>
         </div>
       </aside>

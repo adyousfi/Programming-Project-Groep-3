@@ -1,3 +1,4 @@
+import escapeHtml from '../../backend/escapeHtml.js'; // B3.6 Output encoding
 import './logboek.css';
 
 export async function renderLogboek(container, userName = 'Student', stageData = null) {
@@ -173,7 +174,7 @@ export async function renderLogboek(container, userName = 'Student', stageData =
                     </nav>
                 </div>
                 <div class="sidebar-bottom">
-                    <span class="sidebar-user-name">${userName}</span>
+                    <span class="sidebar-user-name">${escapeHtml(userName)}</span>
                     <a href="/" class="sidebar-logout">Uitloggen</a>
                 </div>
             </aside>

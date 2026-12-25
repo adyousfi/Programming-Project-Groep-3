@@ -1,3 +1,4 @@
+import escapeHtml from '../../backend/escapeHtml.js'; // B3.6 Output encoding
 import './logboek-dag.css';
 
 const DAYS = [
@@ -180,15 +181,15 @@ export async function renderLogboekDag(container, userName = 'Student', stageDat
             <div class="logboek-dag-card-form">
                 <div class="logboek-dag-field">
                     <label class="logboek-dag-label">Beschrijving van uitgevoerde taken <span class="logboek-dag-required">*</span></label>
-                    <textarea class="logboek-dag-textarea" placeholder="Wat heb je vandaag gedaan?" rows="4" required>${taken}</textarea>
+                    <textarea class="logboek-dag-textarea" placeholder="Wat heb je vandaag gedaan?" rows="4" required>${escapeHtml(taken)}</textarea>
                 </div>
                 <div class="logboek-dag-field">
                     <label class="logboek-dag-label">Reflectie <span class="logboek-dag-required">*</span></label>
-                    <textarea class="logboek-dag-textarea" placeholder="Wat heb je geleerd?" rows="4" required>${reflectie}</textarea>
+                    <textarea class="logboek-dag-textarea" placeholder="Wat heb je geleerd?" rows="4" required>${escapeHtml(reflectie)}</textarea>
                 </div>
                 <div class="logboek-dag-field">
                     <label class="logboek-dag-label">Problemen of leerpunten <span class="logboek-dag-required">*</span></label>
-                    <textarea class="logboek-dag-textarea" placeholder="Welke uitdagingen kwam je tegen?" rows="4" required>${leerpunten}</textarea>
+                    <textarea class="logboek-dag-textarea" placeholder="Welke uitdagingen kwam je tegen?" rows="4" required>${escapeHtml(leerpunten)}</textarea>
                 </div>
                 <div class="logboek-dag-card-bottom">
                     <button class="logboek-dag-save-btn" data-day="${dayIndex}" type="button">Dag opslaan</button>
@@ -206,15 +207,15 @@ export async function renderLogboekDag(container, userName = 'Student', stageDat
             <div class="logboek-dag-card-form">
                 <div class="logboek-dag-field">
                     <label class="logboek-dag-label">Beschrijving van uitgevoerde taken</label>
-                    <textarea class="logboek-dag-textarea" rows="4" disabled>${taken}</textarea>
+                    <textarea class="logboek-dag-textarea" rows="4" disabled>${escapeHtml(taken)}</textarea>
                 </div>
                 <div class="logboek-dag-field">
                     <label class="logboek-dag-label">Reflectie</label>
-                    <textarea class="logboek-dag-textarea" rows="4" disabled>${reflectie}</textarea>
+                    <textarea class="logboek-dag-textarea" rows="4" disabled>${escapeHtml(reflectie)}</textarea>
                 </div>
                 <div class="logboek-dag-field">
                     <label class="logboek-dag-label">Problemen of leerpunten</label>
-                    <textarea class="logboek-dag-textarea" rows="4" disabled>${leerpunten}</textarea>
+                    <textarea class="logboek-dag-textarea" rows="4" disabled>${escapeHtml(leerpunten)}</textarea>
                 </div>
                 <div class="logboek-dag-card-bottom">
                     <button class="logboek-dag-save-btn" disabled>Opgeslagen</button>
@@ -257,7 +258,7 @@ export async function renderLogboekDag(container, userName = 'Student', stageDat
                     </nav>
                 </div>
                 <div class="sidebar-bottom">
-                    <span class="sidebar-user-name">${userName}</span>
+                    <span class="sidebar-user-name">${escapeHtml(userName)}</span>
                     <a href="/" class="sidebar-logout">Uitloggen</a>
                 </div>
             </aside>

@@ -1,3 +1,4 @@
+import escapeHtml from '../../backend/escapeHtml.js'; // B3.6 Output encoding
 import './student-detail.css';
 import '../student/stagedetails.css';
 
@@ -28,7 +29,7 @@ function renderOverzicht(student) {
       <div class="sd-stat-grid">
         <div class="sd-stat-card">
           <p class="sd-stat-label">Stage Periode</p>
-          <p class="sd-stat-value">${student.periodeStart} – ${student.periodeEind}</p>
+          <p class="sd-stat-value">${escapeHtml(student.periodeStart)} – ${escapeHtml(student.periodeEind)}</p>
           <p class="sd-stat-sub">${student.voortgang ? student.voortgang.totaal : '–'} weken totaal</p>
         </div>
         <div class="sd-stat-card">
@@ -40,7 +41,7 @@ function renderOverzicht(student) {
         </div>
         <div class="sd-stat-card">
           <p class="sd-stat-label">Bedrijf</p>
-          <p class="sd-stat-value">${student.bedrijf}</p>
+          <p class="sd-stat-value">${escapeHtml(student.bedrijf)}</p>
         </div>
       </div>
 
@@ -264,33 +265,33 @@ function renderStagedetailsTab(student) {
 
   return `
     <div class="sd-tab-content">
-      <span class="status-badge ${statusClass}">${statusLabel}</span>
+      <span class="status-badge ${statusClass}">${escapeHtml(statusLabel)}</span>
       <div class="details-card">
         <div class="detail-section">
           <h3 class="detail-label">Student</h3>
-          <p class="detail-value">${student.naam || '–'}</p>
+          <p class="detail-value">${escapeHtml(student.naam || '–')}</p>
         </div>
         <div class="detail-section">
           <h3 class="detail-label">Bedrijf</h3>
-          <p class="detail-value">${bedrijfNaam}</p>
-          <p class="detail-sub">${bedrijfAdres}</p>
+          <p class="detail-value">${escapeHtml(bedrijfNaam)}</p>
+          <p class="detail-sub">${escapeHtml(bedrijfAdres)}</p>
         </div>
         <div class="detail-section">
           <h3 class="detail-label">Stagementor</h3>
-          <p class="detail-value">${mentorNaam}</p>
-          <p class="detail-sub">${mentorEmail}</p>
+          <p class="detail-value">${escapeHtml(mentorNaam)}</p>
+          <p class="detail-sub">${escapeHtml(mentorEmail)}</p>
         </div>
         <div class="detail-section">
           <h3 class="detail-label">Toegewezen EhB-docent</h3>
-          <p class="detail-value">${docentNaam}</p>
+          <p class="detail-value">${escapeHtml(docentNaam)}</p>
         </div>
         <div class="detail-section">
           <h3 class="detail-label">Periode</h3>
-          <p class="detail-value">${startDatum} t/m ${eindDatum}</p>
+          <p class="detail-value">${escapeHtml(startDatum)} t/m ${escapeHtml(eindDatum)}</p>
         </div>
         <div class="detail-section">
           <h3 class="detail-label">Omschrijving van de opdracht</h3>
-          <p class="detail-sub">${omschrijving}</p>
+          <p class="detail-sub">${escapeHtml(omschrijving)}</p>
         </div>
       </div>
     </div>
@@ -321,7 +322,7 @@ export async function renderStudentDetail(student, user, initialTab) {
           </nav>
         </div>
         <div class="sd-sidebar-bottom">
-          <span class="sd-user-name">Docent ${displayName}</span>
+          <span class="sd-user-name">Docent ${escapeHtml(displayName)}</span>
           <a href="/" class="sd-logout">Uitloggen</a>
         </div>
       </aside>
@@ -330,8 +331,8 @@ export async function renderStudentDetail(student, user, initialTab) {
         <div class="sd-topbar">
           <a href="#" class="sd-terug" id="sd-terug">← Terug naar studenten</a>
         </div>
-        <h1 class="sd-title">Student: ${student.naam}</h1>
-        <p class="sd-subtitle">${student.email || ''}</p>
+        <h1 class="sd-title">Student: ${escapeHtml(student.naam)}</h1>
+        <p class="sd-subtitle">${escapeHtml(student.email || '')}</p>
         <div class="sd-content" id="sd-content">
         </div>
       </main>
@@ -491,9 +492,9 @@ function renderLogboekDag(student, weekNumber) {
     html += statusLabel;
     html += '</div>';
     html += '<div class="sd-logboek-dag-body">';
-    html += '<div class="sd-logboek-dag-field"><strong>Uitgevoerde Taken:</strong><p>' + (d.taken || '–') + '</p></div>';
-    html += '<div class="sd-logboek-dag-field"><strong>Reflectie:</strong><p>' + (d.reflectie || '–') + '</p></div>';
-    html += '<div class="sd-logboek-dag-field"><strong>Leerpunten:</strong><p>' + (d.leerpunten || '–') + '</p></div>';
+    html += '<div class="sd-logboek-dag-field"><strong>Uitgevoerde Taken:</strong><p>' + escapeHtml(d.taken || '–') + '</p></div>';
+    html += '<div class="sd-logboek-dag-field"><strong>Reflectie:</strong><p>' + escapeHtml(d.reflectie || '–') + '</p></div>';
+    html += '<div class="sd-logboek-dag-field"><strong>Leerpunten:</strong><p>' + escapeHtml(d.leerpunten || '–') + '</p></div>';
     html += '</div>';
     html += '</div>';
   });

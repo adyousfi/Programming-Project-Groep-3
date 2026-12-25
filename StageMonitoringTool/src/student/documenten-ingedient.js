@@ -1,3 +1,4 @@
+import escapeHtml from '../../backend/escapeHtml.js'; // B3.6 Output encoding
 import './documenten-ingedient.css';
 
 export function renderDocumentenIngedient(container, userName = 'Jan Janssens') {
@@ -20,7 +21,7 @@ export function renderDocumentenIngedient(container, userName = 'Jan Janssens') 
                     </nav>
                 </div>
                 <div class="sidebar-bottom">
-                    <span class="sidebar-user-name">${userName}</span>
+                    <span class="sidebar-user-name">${escapeHtml(userName)}</span>
                     <a href="/" class="sidebar-logout">Uitloggen</a>
                 </div>
             </aside>

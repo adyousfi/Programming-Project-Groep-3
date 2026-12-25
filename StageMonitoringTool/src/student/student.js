@@ -1,3 +1,4 @@
+import escapeHtml from '../../backend/escapeHtml.js'; // B3.6 Output encoding
 import './student.css';
 
 
@@ -25,7 +26,7 @@ export async function renderStudentDashboard(container, userName = '') {
                     <span class="brand-subtitle">Erasmushogeschool Brussel</span>
                 </div>
                 <div class="user-profile">
-                    <span class="user-name" id="user-name-display">${userName}</span>
+                    <span class="user-name" id="user-name-display">${escapeHtml(userName)}</span>
                     <a href="/" class="logout-link">Uitloggen</a>
                 </div>
             </header>
@@ -73,7 +74,7 @@ export async function renderStudentDashboard(container, userName = '') {
 
 
                 <section class="welcome-section">
-                    <h2 class="welcome-title">Welkom, <span class="welcome-name">${userName}</span></h2>
+                    <h2 class="welcome-title">Welkom, <span class="welcome-name">${escapeHtml(userName)}</span></h2>
                     <p class="welcome-subtitle">Je hebt nog geen stage aangevraagd</p>
                 </section>
 

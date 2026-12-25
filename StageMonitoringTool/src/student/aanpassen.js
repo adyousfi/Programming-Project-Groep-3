@@ -1,3 +1,4 @@
+import escapeHtml from '../../backend/escapeHtml.js'; // B3.6 Output encoding
 import './aanpassen.css';
 import flatpickr from 'flatpickr';
 import 'flatpickr/dist/flatpickr.min.css';
@@ -28,7 +29,7 @@ export async function renderAanpassen(container, userName = '[Studentnaam]', sta
                     <h3 class="aanpassen-feedback-title">Feedback van de stagecommissie:</h3>
                     <p class="aanpassen-feedback-intro">De stagecommissie heeft aanpassingen gevraagd voor je stagevoorstel. Pas je voorstel aan op basis van onderstaande feedback en dien het opnieuw in.</p>
                     <div class="aanpassen-feedback-content">
-                        <p class="aanpassen-feedback-text">${feedback}</p>
+                        <p class="aanpassen-feedback-text">${escapeHtml(feedback)}</p>
                     </div>
                 </div>
 
@@ -37,11 +38,11 @@ export async function renderAanpassen(container, userName = '[Studentnaam]', sta
                         <h3 class="aanpassen-section-title">Bedrijfsgegevens</h3>
                         <div class="aanpassen-form-group">
                             <label for="aanpassen-bedrijf-naam">Bedrijfsnaam</label>
-                            <input type="text" id="aanpassen-bedrijf-naam" value="${bedrijfNaam}">
+                            <input type="text" id="aanpassen-bedrijf-naam" value="${escapeHtml(bedrijfNaam)}">
                         </div>
                         <div class="aanpassen-form-group">
                             <label for="aanpassen-bedrijf-adres">Adres</label>
-                            <input type="text" id="aanpassen-bedrijf-adres" value="${bedrijfAdres}">
+                            <input type="text" id="aanpassen-bedrijf-adres" value="${escapeHtml(bedrijfAdres)}">
                         </div>
                     </div>
 
@@ -50,17 +51,17 @@ export async function renderAanpassen(container, userName = '[Studentnaam]', sta
                         <div class="aanpassen-form-row">
                             <div class="aanpassen-form-group">
                                 <label for="aanpassen-mentor-voornaam">Voornaam</label>
-                                <input type="text" id="aanpassen-mentor-voornaam" value="${mentorVoornaam}">
+                                <input type="text" id="aanpassen-mentor-voornaam" value="${escapeHtml(mentorVoornaam)}">
                             </div>
                             <div class="aanpassen-form-group">
                                 <label for="aanpassen-mentor-achternaam">Achternaam</label>
-                                <input type="text" id="aanpassen-mentor-achternaam" value="${mentorAchternaam}">
+                                <input type="text" id="aanpassen-mentor-achternaam" value="${escapeHtml(mentorAchternaam)}">
                             </div>
                         </div>
                         <div class="aanpassen-form-row">
                             <div class="aanpassen-form-group">
                                 <label for="aanpassen-mentor-email">E-mail</label>
-                                <input type="email" id="aanpassen-mentor-email" value="${mentorEmail}">
+                                <input type="email" id="aanpassen-mentor-email" value="${escapeHtml(mentorEmail)}">
                             </div>
                         </div>
                     </div>
@@ -68,7 +69,7 @@ export async function renderAanpassen(container, userName = '[Studentnaam]', sta
                     <div class="aanpassen-form-section">
                         <h3 class="aanpassen-section-title">Omschrijving van de opdracht</h3>
                         <div class="aanpassen-form-group">
-                            <textarea id="aanpassen-omschrijving" rows="4">${omschrijving}</textarea>
+                            <textarea id="aanpassen-omschrijving" rows="4">${escapeHtml(omschrijving)}</textarea>
                         </div>
                     </div>
 

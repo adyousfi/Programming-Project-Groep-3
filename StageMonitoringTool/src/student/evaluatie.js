@@ -1,3 +1,4 @@
+import escapeHtml from '../../backend/escapeHtml.js'; // B3.6 Output encoding
 import './evaluatie.css';
 
 let _userName = 'Student';
@@ -5,17 +6,6 @@ let _currentUser = null;
 let _stageData = null;
 let _competentiesCache = null;
 let _anyNewEval = false;
-
-function escapeHtml(s) {
-  return String(s ?? '')
-    .replace(/[&<>"']/g, (c) => ({
-      '&': '&amp;',
-      '<': '<',
-      '>': '>',
-      '"': '"',
-      "'": '&#39;',
-    }[c]));
-}
 
 function sidebarHtml() {
   return `
@@ -34,7 +24,7 @@ function sidebarHtml() {
             </nav>
         </div>
         <div class="sidebar-bottom">
-            <span class="sidebar-user-name">${_userName}</span>
+            <span class="sidebar-user-name">${escapeHtml(_userName)}</span>
             <a href="/" class="sidebar-logout">Uitloggen</a>
         </div>
     </aside>
@@ -212,7 +202,7 @@ async function renderEvaluatiePage(app, stagiair, activeTab = 'tussentijds', eva
                 (comp.Rubrieks || []).map(r => [r.score, escapeHtml(r.beschrijving)])
               );
               return `
-            <div class="sm-eval-competentie" data-competentie-id="${comp.competentie_id}" data-competentie-code="${comp.code}">
+            <div class="sm-eval-competentie" data-competentie-id="${escapeHtml(comp.competentie_id)}" data-competentie-code="${escapeHtml(comp.code)}">
               <h3 style="margin:0 0 6px;font-size:20px;font-weight:700;color:#111827;">${escapeHtml(comp.titel)}</h3>
               <p style="margin:0 0 16px;color:#6b7280;">${escapeHtml(comp.omschrijving)}</p>
 
@@ -220,7 +210,7 @@ async function renderEvaluatiePage(app, stagiair, activeTab = 'tussentijds', eva
                 <span class="sm-score-title">Hoe scoor je deze competentie? Klik op een score (1 = laag, 5 = hoog)</span>
                 <div class="sm-eval-score-cards">
                   ${scores.map((score) => `
-                    <button type="button" class="sm-score-card sm-score-card--${score} ${bestaande?.[scoreKey] === score ? 'selected' : ''}" data-score="${score}" data-competentie="${comp.competentie_id}" data-competentie-code="${comp.code}">
+                    <button type="button" class="sm-score-card sm-score-card--${score} ${bestaande?.[scoreKey] === score ? 'selected' : ''}" data-score="${score}" data-competentie="${escapeHtml(comp.competentie_id)}" data-competentie-code="${escapeHtml(comp.code)}">
                       <span class="sm-score-card-number">${score}</span>
                       <span class="sm-score-card-text">${rubriekMap[score] || ''}</span>
                     </button>
@@ -230,8 +220,8 @@ async function renderEvaluatiePage(app, stagiair, activeTab = 'tussentijds', eva
 
               <div class="sm-eval-mentor-panel">
                 <h4>Feedback (${isDocentView ? 'docent' : 'student'})</h4>
-                <label class="sm-eval-feedback-label" for="feedback-${comp.competentie_id}">Feedback</label>
-                <textarea id="feedback-${comp.competentie_id}" class="sm-eval-feedback" placeholder="Beschrijf je feedback over deze competentie...">${escapeHtml(bestaande?.[feedbackKey] ?? '')}</textarea>
+                <label class="sm-eval-feedback-label" for="feedback-${escapeHtml(comp.competentie_id)}">Feedback</label>
+                <textarea id="feedback-${escapeHtml(comp.competentie_id)}" class="sm-eval-feedback" placeholder="Beschrijf je feedback over deze competentie...">${escapeHtml(bestaande?.[feedbackKey] ?? '')}</textarea>
               </div>
             </div>
           `;

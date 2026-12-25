@@ -1,3 +1,4 @@
+import escapeHtml from '../../backend/escapeHtml.js'; // B3.6 Output encoding
 // send-test.js
 import transporter from '../mailConnection.js';
 // Dynamic mail functie op basis van jouw ROLES enum
@@ -84,10 +85,10 @@ async function createActivationMail(userEmail, userName, role) {
                     <tr>
                         <td style="padding: 40px 30px;">
                             <p style="font-size: 16px; line-height: 1.6; color: #4A4A4A; margin: 0 0 20px 0;">
-                                Beste <strong>${userName}</strong>,
+                                Beste <strong>${escapeHtml(userName)}</strong>,
                             </p>
                             <p style="font-size: 16px; line-height: 1.6; color: #4A4A4A; margin: 0 0 30px 0;">
-                                ${roleText} Je kunt vanaf nu inloggen op het Stage@EHB platform om toegang te krijgen tot jouw gepersonaliseerde omgeving.
+                                ${escapeHtml(roleText)} Je kunt vanaf nu inloggen op het Stage@EHB platform om toegang te krijgen tot jouw gepersonaliseerde omgeving.
                             </p>
 
                             <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #f8fafc; border-radius: 6px; margin-bottom: 30px; border: 1px solid #e2e8f0;">
@@ -96,7 +97,7 @@ async function createActivationMail(userEmail, userName, role) {
                                         <table width="100%" border="0" cellspacing="0" cellpadding="0">
                                             <tr>
                                                 <td width="30%" style="font-size: 14px; color: #718096; padding-bottom: 10px; font-weight: bold;">E-mailadres:</td>
-                                                <td style="font-size: 14px; color: #1a202c; padding-bottom: 10px;">${userEmail}</td>
+                                                <td style="font-size: 14px; color: #1a202c; padding-bottom: 10px;">${escapeHtml(userEmail)}</td>
                                             </tr>
                                         </table>
                                     </td>
@@ -107,7 +108,7 @@ async function createActivationMail(userEmail, userName, role) {
                                 <tr>
                                     <td align="center">
                                         <a href="http://localhost:5173/" target="_blank" style="background-color: #4A90E2; color: #ffffff; padding: 14px 30px; font-size: 16px; font-weight: bold; text-decoration: none; border-radius: 5px; display: inline-block; box-shadow: 0 2px 5px rgba(74,144,226,0.3);">
-                                            Naar ${dashboardText}
+                                            Naar ${escapeHtml(dashboardText)}
                                         </a>
                                     </td>
                                 </tr>

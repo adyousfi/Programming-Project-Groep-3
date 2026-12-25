@@ -1,3 +1,4 @@
+import escapeHtml from '../../backend/escapeHtml.js'; // B3.6 Output encoding
 import './competenties.css';
 import { renderAdmin } from './admin.js';
 import { renderKoppelingen } from './koppeldocent.js';
@@ -80,25 +81,25 @@ export async function renderCompetenties(app) {
       <div class="card">
 
         <div class="competentie-header">
-          <h3 class="competentie-titel">${comp.code} - ${comp.titel}</h3>
+          <h3 class="competentie-titel">${escapeHtml(comp.code)} - ${escapeHtml(comp.titel)}</h3>
 
           <div class="competentie-row">
             <div class="competentie-info">
-              <p class="competentie-omschrijving">${comp.omschrijving}</p>
-              <p class="competentie-gewicht">Gewicht: ${comp.gewicht}</p>
+              <p class="competentie-omschrijving">${escapeHtml(comp.omschrijving)}</p>
+              <p class="competentie-gewicht">Gewicht: ${escapeHtml(comp.gewicht)}</p>
             </div>
 
             <div style="display:flex;gap:8px;">
               <button class="btn-outline edit-comp-btn"
-                data-id="${comp.id}"
-                data-code="${comp.code}"
-                data-titel="${comp.titel}"
-                data-omschrijving="${comp.omschrijving}"
-                data-gewicht="${comp.gewicht}">
+                data-id="${escapeHtml(comp.id)}"
+                data-code="${escapeHtml(comp.code)}"
+                data-titel="${escapeHtml(comp.titel)}"
+                data-omschrijving="${escapeHtml(comp.omschrijving)}"
+                data-gewicht="${escapeHtml(comp.gewicht)}">
                 Bewerken
               </button>
               <button class="btn-danger delete-comp-btn"
-                data-id="${comp.id}">
+                data-id="${escapeHtml(comp.id)}">
                 Verwijderen
               </button>
             </div>
@@ -116,14 +117,14 @@ export async function renderCompetenties(app) {
           <tbody>
             ${rubrieken.map(r => `
               <tr>
-                <td>${r.titel}</td>
-                <td>${r.score}</td>
+                <td>${escapeHtml(r.titel)}</td>
+                <td>${escapeHtml(r.score)}</td>
                 <td>
                   <button class="btn-outline edit-rubriek-btn"
-                    data-id="${r.id}"
-                    data-titel="${r.titel}"
-                    data-omschrijving="${r.omschrijving}"
-                    data-score="${r.score}">
+                    data-id="${escapeHtml(r.id)}"
+                    data-titel="${escapeHtml(r.titel)}"
+                    data-omschrijving="${escapeHtml(r.omschrijving)}"
+                    data-score="${escapeHtml(r.score)}">
                     Bewerken
                   </button>
                 </td>
@@ -183,16 +184,16 @@ export async function renderCompetenties(app) {
         <h3>Competentie bewerken</h3>
 
         <label>Code</label>
-        <input id="editCode" value="${data.code}">
+        <input id="editCode" value="${escapeHtml(data.code)}">
 
         <label>Titel</label>
-        <input id="editTitel" value="${data.titel}">
+        <input id="editTitel" value="${escapeHtml(data.titel)}">
 
         <label>Omschrijving</label>
-        <input id="editOmschrijving" value="${data.omschrijving}">
+        <input id="editOmschrijving" value="${escapeHtml(data.omschrijving)}">
 
         <label>Gewicht</label>
-        <input id="editGewicht" type="number" value="${data.gewicht}" step="1">
+        <input id="editGewicht" type="number" value="${escapeHtml(data.gewicht)}" step="1">
 
         <div class="modal-actions">
           <button class="btn-primary" id="saveEdit">Opslaan</button>
@@ -206,13 +207,13 @@ export async function renderCompetenties(app) {
         <h3>Rubriek bewerken</h3>
 
         <label>Titel</label>
-        <input id="editTitel" value="${data.titel}">
+        <input id="editTitel" value="${escapeHtml(data.titel)}">
 
         <label>Omschrijving</label>
-        <input id="editOmschrijving" value="${data.omschrijving}">
+        <input id="editOmschrijving" value="${escapeHtml(data.omschrijving)}">
 
         <label>Score</label>
-        <input id="editScore" type="number" value="${data.score}">
+        <input id="editScore" type="number" value="${escapeHtml(data.score)}">
 
         <div class="modal-actions">
           <button class="btn-primary" id="saveEdit">Opslaan</button>

@@ -1,3 +1,4 @@
+import escapeHtml from '../../backend/escapeHtml.js'; // B3.6 Output encoding
 import transporter from '../mailConnection.js';
 
 /**
@@ -34,7 +35,7 @@ export async function sendContractToSign(hrEmail, signingUrl, studentNaam, bedri
           <td style="padding:36px 30px;">
             <p style="font-size:16px;line-height:1.6;color:#4A4A4A;margin:0 0 16px;">Geachte HR-verantwoordelijke,</p>
             <p style="font-size:15px;line-height:1.6;color:#4A4A4A;margin:0 0 24px;">
-              U ontvangt dit bericht namens <strong>ErasmusHogeschool Brussel</strong>. Het bedrijf <strong>${bedrijfNaam}</strong> dient een stagecontract te ondertekenen voor:
+              U ontvangt dit bericht namens <strong>ErasmusHogeschool Brussel</strong>. Het bedrijf <strong>${escapeHtml(bedrijfNaam)}</strong> dient een stagecontract te ondertekenen voor:
             </p>
 
             <!-- Info box -->
@@ -44,11 +45,11 @@ export async function sendContractToSign(hrEmail, signingUrl, studentNaam, bedri
                   <table width="100%" border="0" cellspacing="0" cellpadding="0">
                     <tr>
                       <td style="font-size:13px;color:#6b7280;font-weight:600;padding-bottom:8px;width:40%;">Student:</td>
-                      <td style="font-size:14px;color:#1a202c;padding-bottom:8px;"><strong>${studentNaam}</strong></td>
+                      <td style="font-size:14px;color:#1a202c;padding-bottom:8px;"><strong>${escapeHtml(studentNaam)}</strong></td>
                     </tr>
                     <tr>
                       <td style="font-size:13px;color:#6b7280;font-weight:600;">Bedrijf:</td>
-                      <td style="font-size:14px;color:#1a202c;">${bedrijfNaam}</td>
+                      <td style="font-size:14px;color:#1a202c;">${escapeHtml(bedrijfNaam)}</td>
                     </tr>
                   </table>
                 </td>
@@ -63,7 +64,7 @@ export async function sendContractToSign(hrEmail, signingUrl, studentNaam, bedri
             <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom:28px;">
               <tr>
                 <td align="center">
-                  <a href="${signingUrl}" target="_blank"
+                  <a href="${escapeHtml(signingUrl)}" target="_blank"
                      style="background-color:#4A90E2;color:#fff;padding:15px 36px;font-size:16px;font-weight:700;text-decoration:none;border-radius:6px;display:inline-block;box-shadow:0 3px 8px rgba(74,144,226,0.35);">
                     Document ondertekenen
                   </a>
@@ -73,7 +74,7 @@ export async function sendContractToSign(hrEmail, signingUrl, studentNaam, bedri
 
             <p style="font-size:13px;color:#9ca3af;margin:0;line-height:1.5;">
               Werkt de knop niet? Kopieer en plak dan deze link in uw browser:<br>
-              <a href="${signingUrl}" style="color:#4A90E2;word-break:break-all;">${signingUrl}</a>
+              <a href="${escapeHtml(signingUrl)}" style="color:#4A90E2;word-break:break-all;">${escapeHtml(signingUrl)}</a>
             </p>
           </td>
         </tr>
@@ -131,9 +132,9 @@ export async function sendDocumentUploadedToStudent(studentEmail, studentNaam, b
         </tr>
         <tr>
           <td style="padding:36px 30px;">
-            <p style="font-size:16px;line-height:1.6;color:#4A4A4A;margin:0 0 16px;">Beste ${studentNaam},</p>
+            <p style="font-size:16px;line-height:1.6;color:#4A4A4A;margin:0 0 16px;">Beste ${escapeHtml(studentNaam)},</p>
             <p style="font-size:15px;line-height:1.6;color:#4A4A4A;margin:0 0 24px;">
-              De administratie heeft een nieuw document klaargezet voor jouw stage bij <strong>${bedrijfNaam}</strong>.
+              De administratie heeft een nieuw document klaargezet voor jouw stage bij <strong>${escapeHtml(bedrijfNaam)}</strong>.
             </p>
             <p style="font-size:15px;line-height:1.6;color:#4A4A4A;margin:0 0 28px;">
               Gelieve in te loggen op het stageplatform om het document te downloaden, in te vullen en nadien opnieuw op te laden.
@@ -141,7 +142,7 @@ export async function sendDocumentUploadedToStudent(studentEmail, studentNaam, b
             <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom:28px;">
               <tr>
                 <td align="center">
-                  <a href="${loginUrl}" target="_blank"
+                  <a href="${escapeHtml(loginUrl)}" target="_blank"
                      style="background-color:#4A90E2;color:#fff;padding:15px 36px;font-size:16px;font-weight:700;text-decoration:none;border-radius:6px;display:inline-block;box-shadow:0 3px 8px rgba(74,144,226,0.35);">
                     Ga naar platform
                   </a>
@@ -215,11 +216,11 @@ export async function sendSignedNotification(adminEmail, studentNaam, bedrijfNaa
                   <table width="100%" border="0" cellspacing="0" cellpadding="0">
                     <tr>
                       <td style="font-size:13px;color:#6b7280;font-weight:600;padding-bottom:8px;width:40%;">Student:</td>
-                      <td style="font-size:14px;color:#1a202c;padding-bottom:8px;"><strong>${studentNaam}</strong></td>
+                      <td style="font-size:14px;color:#1a202c;padding-bottom:8px;"><strong>${escapeHtml(studentNaam)}</strong></td>
                     </tr>
                     <tr>
                       <td style="font-size:13px;color:#6b7280;font-weight:600;padding-bottom:8px;">Bedrijf:</td>
-                      <td style="font-size:14px;color:#1a202c;padding-bottom:8px;">${bedrijfNaam}</td>
+                      <td style="font-size:14px;color:#1a202c;padding-bottom:8px;">${escapeHtml(bedrijfNaam)}</td>
                     </tr>
                     <tr>
                       <td style="font-size:13px;color:#6b7280;font-weight:600;">Ondertekend op:</td>
@@ -238,7 +239,7 @@ export async function sendSignedNotification(adminEmail, studentNaam, bedrijfNaa
             <table width="100%" border="0" cellspacing="0" cellpadding="0">
               <tr>
                 <td align="center">
-                  <a href="${downloadUrl}" target="_blank"
+                  <a href="${escapeHtml(downloadUrl)}" target="_blank"
                      style="background-color:#10b981;color:#fff;padding:14px 32px;font-size:15px;font-weight:700;text-decoration:none;border-radius:6px;display:inline-block;box-shadow:0 3px 8px rgba(16,185,129,0.35);">
                     Download ondertekend contract
                   </a>
