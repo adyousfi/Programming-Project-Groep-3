@@ -1,6 +1,9 @@
 import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
+import helmet from 'helmet';
+import { rateLimit } from 'express-rate-limit';
+import { logSecurity } from './logger.js';
 import multer from 'multer';
 import dotenv from 'dotenv';
 import { run } from '../db/dbConnection.js';
@@ -28,12 +31,63 @@ if (process.env.SEED_DB === 'true' && process.env.NODE_ENV !== 'production') {
 } else {
   console.log('Seeding skipped: existing data is kept.');
 }
+// C3.1 Security headers (helmet). We use http during development, so no upgrade to https there
+const isProduction = process.env.NODE_ENV === 'production';
+const httpsUpgrade = isProduction ? [] : null;
+
+const securityHeaders = helmet({
+  contentSecurityPolicy: { directives: { 'upgrade-insecure-requests': httpsUpgrade } },
+});
+
+// The contract signing page has one inline script, so it gets its own policy (see chapter 11)
+const signingPageHeaders = helmet({
+  contentSecurityPolicy: {
+    directives: { 'script-src': ["'self'", "'unsafe-inline'"], 'upgrade-insecure-requests': httpsUpgrade },
+  },
+});
+
+app.use((req, res, next) => {
+  if (req.path.startsWith('/api/documents/sign/')) {
+    return signingPageHeaders(req, res, next);
+  }
+  return securityHeaders(req, res, next);
+});
 
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
 app.use(cookieParser());
 // C4 Security logging (before the routes, so it sees every answer)
 app.use(securityLogger);
+
+// C3.2 Rate limiting: a general limit for all routes and a strict limit for failed logins
+const FIFTEEN_MINUTES = 15 * 60 * 1000;
+
+const generalLimiter = rateLimit({
+  windowMs: FIFTEEN_MINUTES,
+  limit: Number(process.env.RATE_LIMIT_MAX) || 1000,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  handler: (req, res, next, options) => {
+    logSecurity('WARN', 'TOO_MANY_REQUESTS', { ip: req.ip, method: req.method });
+    res.status(options.statusCode).json({ msg: 'Te veel verzoeken. Probeer het later opnieuw.' });
+  },
+});
+
+const loginLimiter = rateLimit({
+  windowMs: FIFTEEN_MINUTES,
+  limit: 5,
+  skipSuccessfulRequests: true,
+  requestWasSuccessful: (req, res) => res.locals.loginSuccess === true,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  handler: (req, res, next, options) => {
+    logSecurity('WARN', 'TOO_MANY_LOGIN_ATTEMPTS', { email: req.body?.email, ip: req.ip });
+    res.status(options.statusCode).json({ success: false, message: 'Te veel inlogpogingen. Probeer het over 15 minuten opnieuw.' });
+  },
+});
+
+app.use(generalLimiter);
+app.post('/login', loginLimiter);
 app.use('/api', authMiddleware);
 
 app.use(cors({

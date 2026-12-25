@@ -35,7 +35,9 @@ export default function securityLogger(req, res, next) {
   if (req.method === 'POST' && path === '/login') {
     const originalJson = res.json.bind(res);
     res.json = (body) => {
-      if (res.statusCode < 500) {
+            // Tell the login rate limiter if this attempt worked (C3.2)
+      res.locals.loginSuccess = Boolean(body?.success);
+      if (res.statusCode < 400) {
         const email = req.body?.email;
         if (body?.success) {
           logSecurity('INFO', 'LOGIN_SUCCESS', { email, ip: req.ip });
