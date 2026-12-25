@@ -2,8 +2,15 @@ import express from 'express';
 import stageController from '../objectControllers/stageController.js';
 import adminController from '../userControllers/adminController.js';
 import Stage from '../objectModel/stage.js';
+import { checkId } from '../../backend/checkId.js';
 
 const router = express.Router();
+
+// B3.8 Every id in the URL must be a number
+router.param('id', checkId);
+router.param('docentId', checkId);
+router.param('stagementorId', checkId);
+router.param('studentId', checkId);
 
 router.get('/', stageController.selectStage);
 router.post('/', stageController.createStage);

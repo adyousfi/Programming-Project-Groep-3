@@ -1,7 +1,12 @@
 import express from 'express';
 import evaluatieController from '../objectControllers/evaluatieController.js';
+import { checkId, checkStageIdQuery } from '../../backend/checkId.js';
 
 const router = express.Router();
+
+// B3.8 Every id in the URL must be a number
+router.param('stageId', checkId);
+router.use(checkStageIdQuery);
 
 router.post("/create-evaluatie", evaluatieController.createEvaluatie);
 
