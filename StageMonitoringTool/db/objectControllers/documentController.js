@@ -1,7 +1,7 @@
 import StageDocument from "../objectModel/stageDocument.js";
 import Stage from "../objectModel/stage.js";
 import Student from "../userModel/student.js";
-import User, { ROLES } from "../userModel/user.js";
+import User from "../userModel/user.js";
 import Bedrijf from "../objectModel/bedrijf.js";
 import Admin from "../userModel/admin.js";
 import { Op } from 'sequelize';
@@ -12,20 +12,11 @@ import { v4 as uuidv4 } from 'uuid';
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 import { sendContractToSign, sendSignedNotification, sendDocumentUploadedToStudent } from '../../mailBot/sendMail/contractMail.js';
 import escapeHtml from '../../backend/escapeHtml.js';
+import { canAccessStage } from '../../backend/auth/stageAccess.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const uploadsDir = path.join(__dirname, '..', '..', 'uploads');
-
-// B3.4 Access control: only an admin and the people of this internship can see its documents
-const canAccessStage = async (user, stageId) => {
-  if (!user) return false;
-  if (user.role === ROLES.ADMIN) return true;
-
-  const stage = await Stage.findByPk(stageId);
-  if (!stage) return false;
-  return [stage.student_id, stage.docent_id, stage.stagementor_id].includes(user.user_id);
-};
 
 // ─── Existing handlers ──────────────────────────────────────────────────────
 

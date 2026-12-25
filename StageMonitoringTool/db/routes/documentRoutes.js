@@ -6,6 +6,8 @@ import { randomUUID } from 'crypto';
 import { fileURLToPath } from 'url';
 import documentController from '../objectControllers/documentController.js';
 import { checkId } from '../../backend/checkId.js';
+import requireRole from '../../backend/auth/requireRole.js';
+import { ROLES } from '../userModel/user.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -53,22 +55,27 @@ const router = express.Router();
 router.param('id', checkId);
 router.param('stageId', checkId);
 
+// B3.7 Least privilege: the role is checked before the file is read
+const adminOnly = requireRole(ROLES.ADMIN);
+const studentOnly = requireRole(ROLES.STUDENT);
+const stagePeople = requireRole(ROLES.ADMIN, ROLES.STUDENT, ROLES.STAGEMENTOR, ROLES.DOCENT);
+
 // ── Existing routes ──────────────────────────────────────────────────────────
 
 // ✅ Admin upload document (student flow)
-router.post('/admin-upload', upload.single('document'), savePdf, documentController.adminUploadDocument);
+router.post('/admin-upload', adminOnly, upload.single('document'), savePdf, documentController.adminUploadDocument);
 
 // ✅ Student upload document
-router.post('/student-upload', upload.single('document'), savePdf, documentController.studentUploadDocument);
+router.post('/student-upload', studentOnly, upload.single('document'), savePdf, documentController.studentUploadDocument);
 
 // ✅ GET documenten voor ingelogde student
-router.get('/mijn', documentController.getMyDocuments);
+router.get('/mijn', studentOnly, documentController.getMyDocuments);
 
 // ✅ GET documenten voor een stage (admin)
-router.get('/stage/:stageId', documentController.getStageDocuments);
+router.get('/stage/:stageId', stagePeople, documentController.getStageDocuments);
 
 // ✅ Download document
-router.get('/:id/download', documentController.downloadDocument);
+router.get('/:id/download', stagePeople, documentController.downloadDocument);
 
 // ✅ Download document by token (no auth needed)
 router.get('/download-token/:token', documentController.downloadDocumentByToken);
@@ -76,7 +83,7 @@ router.get('/download-token/:token', documentController.downloadDocumentByToken)
 // ── Bedrijf contract signing routes ─────────────────────────────────────────
 
 // ✅ Admin sends contract PDF to bedrijf HR for signing
-router.post('/send-contract', upload.single('document'), savePdf, documentController.sendContractToBedrijf);
+router.post('/send-contract', adminOnly, upload.single('document'), savePdf, documentController.sendContractToBedrijf);
 
 // ✅ Bedrijf HR opens the signing page (no auth — token-based)
 router.get('/sign/:token', documentController.getSigningPage);
@@ -85,9 +92,9 @@ router.get('/sign/:token', documentController.getSigningPage);
 router.post('/sign/:token', documentController.submitSignature);
 
 // ✅ Admin dashboard polls contract status for a stage
-router.get('/contract-status/:stageId', documentController.getContractStatus);
+router.get('/contract-status/:stageId', adminOnly, documentController.getContractStatus);
 
 // ✅ Student in-app signature
-router.post('/student-sign/:id', documentController.studentSignDocument);
+router.post('/student-sign/:id', studentOnly, documentController.studentSignDocument);
 
 export default router;

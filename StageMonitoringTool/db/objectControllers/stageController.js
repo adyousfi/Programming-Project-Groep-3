@@ -56,7 +56,8 @@ const createStage = async (req, res, next) => {
         phone: 'no phone',
         is_active: false,
       });
-    } else {
+    } else if (!mentorUser.is_active) {
+      // B3.7 A student cannot change the name of an active account
       await mentorUser.update({
         first_name: mentorVoornaam || mentorUser.first_name,
         last_name: mentorAchternaam || mentorUser.last_name,
@@ -83,7 +84,7 @@ const createStage = async (req, res, next) => {
     if (error.errors) {
       error.errors.forEach(e => console.error('  Validation:', e.message));
     }
-    return res.status(500).json({ msg: 'Er is iets misgegaan: ' + (error.message || 'Onbekende fout') });
+    return res.status(500).json({ msg: 'Er ging iets mis. Probeer het later opnieuw.' });
   }
 };
 
@@ -100,42 +101,47 @@ const updateStage = async (req, res, next) => {
 
     if (!stage) return res.status(404).json({ msg: 'Stage niet gevonden' });
 
-    // ✅ Backend beveiliging:
-    // - Stagecommissie mag status enkel wijzigen wanneer stage nog 'AANVRAAG' is.
-    // - Studenten moeten juist kunnen herindienen na 'AANPASSINGENVEREISD' (=> status AANVRAAG).
-    const cookieUser = req.user;
-    if (status && cookieUser && cookieUser.role === 'stagecommisie') {
-      const currentRawStatus = stage.status;
-      if (String(currentRawStatus).toUpperCase() !== 'AANVRAAG') {
+    // B3.7 Each role can only change its own part of the stage
+    const isStudent = req.user.role === 'student';
+    const updateData = {};
+
+    if (isStudent) {
+      // A student can only send in their own proposal again, after the committee asked for changes
+      if (stage.student_id !== req.user.user_id || stage.status !== 'AANPASSINGENVEREISD') {
+        return res.status(403).json({ msg: 'Geen toegang' });
+      }
+      updateData.status = 'AANVRAAG';
+      updateData.feedback = null;
+      if (omschrijving_opdracht !== undefined) updateData.omschrijving_opdracht = omschrijving_opdracht;
+      if (begin_datum !== undefined) updateData.begin_datum = begin_datum;
+      if (eind_datum !== undefined) updateData.eind_datum = eind_datum;
+    } else {
+      // The committee can only decide about a new proposal
+      if (stage.status !== 'AANVRAAG') {
         return res.status(403).json({ msg: 'Status bewerken niet toegestaan voor deze stage.' });
       }
+      if (!['GOEDGEKEURD', 'AANPASSINGENVEREISD', 'AFGEKEURD'].includes(status)) {
+        return res.status(400).json({ msg: 'Ongeldig verzoek.' });
+      }
+      updateData.status = status;
+      if (feedback !== undefined) updateData.feedback = feedback;
     }
-
-
-    const updateData = {};
-    if (status) updateData.status = status;
-    if (feedback !== undefined) updateData.feedback = feedback;
-    if (omschrijving_opdracht !== undefined) updateData.omschrijving_opdracht = omschrijving_opdracht;
-    if (begin_datum !== undefined) updateData.begin_datum = begin_datum;
-    if (eind_datum !== undefined) updateData.eind_datum = eind_datum;
 
     await stage.update(updateData);
 
-    if (bedrijfNaam && stage.bedrijf) {
+    if (isStudent && bedrijfNaam && stage.bedrijf) {
       await stage.bedrijf.update({ naam: bedrijfNaam, address: bedrijfAdres || stage.bedrijf.address });
     }
-    if ((mentorVoornaam || mentorAchternaam) && stage.mentor) {
+    if (isStudent && stage.mentor) {
+      // Only when the mentor account is not active yet: an active account belongs to the mentor
       const mentorUser = await User.findByPk(stage.mentor.user_id);
-      if (mentorUser) {
+      if (mentorUser && !mentorUser.is_active) {
         const updateFields = {};
         if (mentorVoornaam) updateFields.first_name = mentorVoornaam;
         if (mentorAchternaam) updateFields.last_name = mentorAchternaam;
+        if (mentorEmail) updateFields.email = mentorEmail;
         await mentorUser.update(updateFields);
       }
-    }
-    if (mentorEmail && stage.mentor) {
-      const mentorUser = await User.findByPk(stage.mentor.user_id);
-      if (mentorUser) await mentorUser.update({ email: mentorEmail });
     }
 
     return res.json({ msg: 'Stage succesvol bijgewerkt', data: stage });

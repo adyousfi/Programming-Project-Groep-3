@@ -1,7 +1,7 @@
 // B3.8 Input validation: an id in the URL must be a whole number (1, 2, 3, ...).
 // Text like "abc" or "1abc" stops here and never reaches the database.
-function isId(value) {
-  return /^[1-9][0-9]{0,9}$/.test(value);
+export function isId(value) {
+  return ['string', 'number'].includes(typeof value) && /^[1-9][0-9]{0,9}$/.test(value);
 }
 
 function refuse(res) {
