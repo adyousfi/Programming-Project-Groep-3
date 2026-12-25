@@ -189,6 +189,8 @@ const loginUser = async (req, res, next) => {
             httpOnly: true,
             maxAge: 1000 * 60 * 60,
             sameSite: 'lax',
+            secure: process.env.NODE_ENV === 'production',
+
         });
         res.json({
             success: true,
@@ -234,7 +236,8 @@ const checkLogin = async (req, res, next) => {
 
 const logoutUser = (req, res, next) => {
     res.clearCookie('token');
-    res.cookie('token', '', { maxAge: 0, httpOnly: true, sameSite: 'lax' });
+    // C3.3 Same cookie settings as in loginUser
+    res.cookie('token', '', { maxAge: 0, httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production' });
     res.json({ success: true });
 };
 
