@@ -24,7 +24,8 @@ export default function requireRole(...allowedRoles) {
         return res.status(403).json({ msg: 'Geen toegang' });
       }
 
-      req.user = decoded;
+      // B3.7 Use the role from the database, the role in the token can be old
+      req.user = { ...decoded, role: user.role };
       return next();
     } catch (err) {
       return next(err);

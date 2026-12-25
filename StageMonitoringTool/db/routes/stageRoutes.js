@@ -3,6 +3,9 @@ import stageController from '../objectControllers/stageController.js';
 import adminController from '../userControllers/adminController.js';
 import Stage from '../objectModel/stage.js';
 import { checkId } from '../../backend/checkId.js';
+import requireRole from '../../backend/auth/requireRole.js';
+import { ROLES } from '../userModel/user.js';
+import { ownId } from '../../backend/auth/stageAccess.js';
 
 const router = express.Router();
 
@@ -12,16 +15,24 @@ router.param('docentId', checkId);
 router.param('stagementorId', checkId);
 router.param('studentId', checkId);
 
-router.get('/', stageController.selectStage);
-router.post('/', stageController.createStage);
-router.get('/goedgekeurd', stageController.getApprovedStages);
-router.get('/docent/:docentId', stageController.selectStageByDocentId);
-router.get('/stagementor/:stagementorId', stageController.selectStageByStagementorId);
-router.get('/:id', stageController.selectStageById);
-router.get('/student/:studentId', stageController.selectStageByStudentId);
-router.put('/:id', stageController.updateStage);
+// B3.7 Least privilege: every route names the roles that need it
+const adminOnly = requireRole(ROLES.ADMIN);
+const studentOnly = requireRole(ROLES.STUDENT);
+const mentorOnly = requireRole(ROLES.STAGEMENTOR);
+const docentOnly = requireRole(ROLES.DOCENT);
+const commissieOrAdmin = requireRole(ROLES.STAGECOMMISIE, ROLES.ADMIN);
 
-router.put('/:id/docent', async (req, res, next) => {
+router.get('/', commissieOrAdmin, stageController.selectStage);
+router.post('/', studentOnly, stageController.createStage);
+router.get('/goedgekeurd', adminOnly, stageController.getApprovedStages);
+router.get('/docent/:docentId', docentOnly, ownId('docentId'), stageController.selectStageByDocentId);
+router.get('/stagementor/:stagementorId', mentorOnly, ownId('stagementorId'), stageController.selectStageByStagementorId);
+router.get('/:id', commissieOrAdmin, stageController.selectStageById);
+router.get('/student/:studentId', studentOnly, ownId('studentId'), stageController.selectStageByStudentId);
+// The controller decides which fields each role can change
+router.put('/:id', requireRole(ROLES.STUDENT, ROLES.STAGECOMMISIE), stageController.updateStage);
+
+router.put('/:id/docent', adminOnly, async (req, res, next) => {
   try {
     const { docent_id } = req.body;
     const stage = await Stage.findByPk(req.params.id);
@@ -34,7 +45,7 @@ router.put('/:id/docent', async (req, res, next) => {
   }
 });
 
-router.put('/:id/stagementor', async (req, res, next) => {
+router.put('/:id/stagementor', adminOnly, async (req, res, next) => {
   try {
     const { stagementor_id } = req.body;
     const stage = await Stage.findByPk(req.params.id);
@@ -47,6 +58,6 @@ router.put('/:id/stagementor', async (req, res, next) => {
   }
 });
 
-router.put('/:id/validate-document', adminController.validateStudentDocument);
+router.put('/:id/validate-document', adminOnly, adminController.validateStudentDocument);
 
 export default router;

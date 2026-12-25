@@ -131,7 +131,8 @@ const getTussentijdsStatus = async (req, res, next) => {
  */
 const createEvaluatiesPerCompetentie = async (req, res, next) => {
   try {
-    const { stage_id, type_evaluatie, docent_id } = req.body;
+    const { stage_id, type_evaluatie } = req.body;
+    const docent_id = req.user.user_id; // B3.7 always the logged-in teacher
 
     if (!stage_id || !type_evaluatie) {
       return res.status(400).json({ msg: "stage_id en type_evaluatie zijn verplicht" });
@@ -209,7 +210,11 @@ const createEvaluatiesPerCompetentie = async (req, res, next) => {
 const updateEvaluatiesPerCompetentie = async (req, res, next) => {
   try {
     const stageIdFromParam = req.params.stageId;
-    const { stage_id, type_evaluatie, updates, ingediend_role } = req.body;
+    const { stage_id, type_evaluatie, updates } = req.body;
+
+    // B3.7 The role comes from the login, not from the request: a student cannot give a teacher score
+    const role = { student: 'student', stagementor: 'mentor', docent: 'docent' }[req.user.role];
+    const ingediend_role = req.body.ingediend_role ? role : undefined;
 
     const stageId = stageIdFromParam ?? stage_id;
 
@@ -238,12 +243,14 @@ const updateEvaluatiesPerCompetentie = async (req, res, next) => {
 
       for (const u of updates) {
         const compCode = u?.competentie_code;
-        const docentScore = u?.score;
-        const docentFeedback = u?.feedback ?? null;
-        const feedback_student = u?.feedback_student ?? null;
-        const feedback_mentor = u?.feedback_mentor ?? null;
-        const score_student = u?.score_student ?? null;
-        const score_mentor = u?.score_mentor ?? null;
+        // B3.7 Everybody can only fill in their own score and feedback
+        const only = (allowed, value) => (role === allowed ? value ?? null : null);
+        const docentScore = only('docent', u?.score);
+        const docentFeedback = only('docent', u?.feedback);
+        const feedback_student = only('student', u?.feedback_student);
+        const feedback_mentor = only('mentor', u?.feedback_mentor);
+        const score_student = only('student', u?.score_student);
+        const score_mentor = only('mentor', u?.score_mentor);
 
         const comp = compCode ? competentieByCode[compCode] : null;
         if (!comp) continue;
