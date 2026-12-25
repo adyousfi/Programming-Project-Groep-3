@@ -1,3 +1,4 @@
+import escapeHtml from '../../backend/escapeHtml.js'; // B3.6 Output encoding
 import './mijn-stagiairs.css';
 
 let _userName = 'Stagementor';
@@ -184,11 +185,6 @@ async function fetchCompetentiesMetRubrieken() {
 }
 
 // Maakt tekst veilig voordat ze in HTML geplaatst wordt.
-// Dit voorkomt problemen met speciale tekens zoals <, >, " en '.
-function escapeHtml(s) {
-  return String(s).replace(/[&<<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
-
 // Bouwt de zijbalk van de detailpagina's.
 // activePage bepaalt welk menu-item de class "active" krijgt.
 function sidebarHtml(activePage) {
@@ -210,7 +206,7 @@ function sidebarHtml(activePage) {
         </nav>
       </div>
       <div class="sm-sidebar-bottom">
-        <span class="sm-user-name">${_userName}</span>
+        <span class="sm-user-name">${escapeHtml(_userName)}</span>
         <a class="sm-logout" href="#">Uitloggen</a>
       </div>
     </aside>
@@ -266,14 +262,14 @@ function renderStagementorPage(app) {
           </nav>
         </div>
         <div class="sm-sidebar-bottom">
-          <span class="sm-user-name">${_userName}</span>
+          <span class="sm-user-name">${escapeHtml(_userName)}</span>
           <a class="sm-logout" href="#">Uitloggen</a>
         </div>
       </aside>
       <main class="sm-main">
         <header class="sm-main-header">
           <h1 class="sm-main-title">Mijn Stagiairs</h1>
-          <p class="sm-welcome">Welkom, ${_userName}</p>
+          <p class="sm-welcome">Welkom, ${escapeHtml(_userName)}</p>
         </header>
         <section class="sm-content">
           <div class="sm-stagiair-list">
@@ -354,7 +350,7 @@ function renderStageDetailsPage(app, stagiair) {
           </a>
         </div>
         <h1 class="sm-detail-title">Stagedetails</h1>
-        <span class="sm-stage-status">${statusLabel}</span>
+        <span class="sm-stage-status">${escapeHtml(statusLabel)}</span>
 
         <div class="sm-stage-card">
           <div class="sm-stage-section">
@@ -502,7 +498,7 @@ async function renderEvaluatieScoreScreen(app, stagiair, activeTab, evaluatieDat
   const blockTitle = activeTab === 'finale' ? 'Finale beoordeling' : 'Tussentijdse bespreking';
   const initTotal = (() => { const ids = Array.from(new Set(evaluatieData.map(e => e?.competentie_id).filter(Boolean))); const N = ids.length; if (!N) return null; return Math.round((evaluatieData.reduce((a, e) => { const s = e?.score_mentor; return s == null ? a : a + (Number(s) / 5) * 20; }, 0) / N) * 10) / 10; })();
 
-  app.innerHTML = `<div class="sm-layout">${sidebarHtml('evaluatie')}<main class="sm-main sm-main--detail"><div class="sm-topbar"><a id="sm-back-evaluatie" class="sm-detail-back" href="#">← Terug naar stagiairs</a></div><h1 class="sm-detail-title">Evaluatie</h1><p class="sm-detail-subtitle">Evalueer de stagiair als mentor</p><div class="sm-eval-tabs"><button class="sm-eval-tab ${activeTab === 'tussentijds' ? 'active' : ''}" data-tab="tussentijds">Tussentijdse evaluatie</button><button class="sm-eval-tab ${activeTab === 'finale' ? 'active' : ''}" data-tab="finale">Finale evaluatie</button></div><div class="sm-eval-block"><div class="sm-eval-block-header"><h3>${blockTitle}</h3><p>Geef per competentie een score en feedback.</p><p style="margin-top:6px;color:#6b7280;">Datum: <strong>${new Date().toLocaleDateString('nl-BE')}</strong></p></div><div id="sm-eval-result-column" style="border:1px solid #e5e7eb;border-radius:12px;padding:14px;background:#fff;margin-bottom:20px;"><div style="font-size:13px;color:#6b7280;margin-bottom:8px;">Uitkomst</div><div style="font-size:30px;font-weight:800;color:#111827;">${initTotal != null ? initTotal.toFixed(1) + '/20' : '--'}</div><div style="font-size:13px;color:#6b7280;margin-top:6px;">Gebaseerd op je mentor-scores</div></div>${competenties.map((comp) => { const b = dataByCode[comp.code]; const rubriekMap = Object.fromEntries((comp.Rubrieks || []).map(r => [r.score, escapeHtml(r.beschrijving)])); return `<div class="sm-eval-competentie" data-competentie-id="${comp.competentie_id}" data-competentie-code="${comp.code}"><h3 style="margin:0 0 6px;font-size:20px;font-weight:700;color:#111827;">${escapeHtml(comp.titel)}</h3><p style="margin:0 0 16px;color:#6b7280;">${escapeHtml(comp.omschrijving)}</p><div><span class="sm-score-title">Hoe scoor je deze competentie? Klik op een score (1 = laag, 5 = hoog)</span><div class="sm-eval-score-cards">${scores.map((sc) => `<button type="button" class="sm-score-card sm-score-card--${sc} ${b?.score_mentor === sc ? 'selected' : ''}" data-score="${sc}" data-competentie="${comp.competentie_id}" data-competentie-code="${comp.code}"><span class="sm-score-card-number">${sc}</span><span class="sm-score-card-text">${rubriekMap[sc] || ''}</span></button>`).join('')}</div></div><div class="sm-eval-mentor-panel"><h4>Feedback (mentor)</h4><label class="sm-eval-feedback-label" for="feedback-${comp.competentie_id}">Feedback</label><textarea id="feedback-${comp.competentie_id}" class="sm-eval-feedback" placeholder="Beschrijf je feedback...">${escapeHtml(b?.feedback_mentor ?? '')}</textarea></div></div>`; }).join('')}<div class="sm-eval-actions"><button id="sm-eval-save" class="sm-button">Beoordeling Opslaan</button><button id="sm-eval-submit" class="sm-button" style="margin-left:10px;">Indienen</button></div><p id="sm-eval-save-message" class="sm-eval-save-message hidden"></p></div></main></div>`;
+  app.innerHTML = `<div class="sm-layout">${sidebarHtml('evaluatie')}<main class="sm-main sm-main--detail"><div class="sm-topbar"><a id="sm-back-evaluatie" class="sm-detail-back" href="#">← Terug naar stagiairs</a></div><h1 class="sm-detail-title">Evaluatie</h1><p class="sm-detail-subtitle">Evalueer de stagiair als mentor</p><div class="sm-eval-tabs"><button class="sm-eval-tab ${activeTab === 'tussentijds' ? 'active' : ''}" data-tab="tussentijds">Tussentijdse evaluatie</button><button class="sm-eval-tab ${activeTab === 'finale' ? 'active' : ''}" data-tab="finale">Finale evaluatie</button></div><div class="sm-eval-block"><div class="sm-eval-block-header"><h3>${blockTitle}</h3><p>Geef per competentie een score en feedback.</p><p style="margin-top:6px;color:#6b7280;">Datum: <strong>${new Date().toLocaleDateString('nl-BE')}</strong></p></div><div id="sm-eval-result-column" style="border:1px solid #e5e7eb;border-radius:12px;padding:14px;background:#fff;margin-bottom:20px;"><div style="font-size:13px;color:#6b7280;margin-bottom:8px;">Uitkomst</div><div style="font-size:30px;font-weight:800;color:#111827;">${initTotal != null ? initTotal.toFixed(1) + '/20' : '--'}</div><div style="font-size:13px;color:#6b7280;margin-top:6px;">Gebaseerd op je mentor-scores</div></div>${competenties.map((comp) => { const b = dataByCode[comp.code]; const rubriekMap = Object.fromEntries((comp.Rubrieks || []).map(r => [r.score, escapeHtml(r.beschrijving)])); return `<div class="sm-eval-competentie" data-competentie-id="${escapeHtml(comp.competentie_id)}" data-competentie-code="${escapeHtml(comp.code)}"><h3 style="margin:0 0 6px;font-size:20px;font-weight:700;color:#111827;">${escapeHtml(comp.titel)}</h3><p style="margin:0 0 16px;color:#6b7280;">${escapeHtml(comp.omschrijving)}</p><div><span class="sm-score-title">Hoe scoor je deze competentie? Klik op een score (1 = laag, 5 = hoog)</span><div class="sm-eval-score-cards">${scores.map((sc) => `<button type="button" class="sm-score-card sm-score-card--${sc} ${b?.score_mentor === sc ? 'selected' : ''}" data-score="${sc}" data-competentie="${escapeHtml(comp.competentie_id)}" data-competentie-code="${escapeHtml(comp.code)}"><span class="sm-score-card-number">${sc}</span><span class="sm-score-card-text">${rubriekMap[sc] || ''}</span></button>`).join('')}</div></div><div class="sm-eval-mentor-panel"><h4>Feedback (mentor)</h4><label class="sm-eval-feedback-label" for="feedback-${escapeHtml(comp.competentie_id)}">Feedback</label><textarea id="feedback-${escapeHtml(comp.competentie_id)}" class="sm-eval-feedback" placeholder="Beschrijf je feedback...">${escapeHtml(b?.feedback_mentor ?? '')}</textarea></div></div>`; }).join('')}<div class="sm-eval-actions"><button id="sm-eval-save" class="sm-button">Beoordeling Opslaan</button><button id="sm-eval-submit" class="sm-button" style="margin-left:10px;">Indienen</button></div><p id="sm-eval-save-message" class="sm-eval-save-message hidden"></p></div></main></div>`;
 
   document.querySelector('#sm-back-evaluatie')?.addEventListener('click', (e) => { e.preventDefault(); renderStudentDetail(app, stagiair); });
   attachNav(app, stagiair);
@@ -776,7 +772,7 @@ async function renderWeekDetail(app, stagiair, weekNum) {
               <div class="sm-week-day-header">
                 <div>
                   <h3 class="sm-week-day-name">${d.name}</h3>
-                  <p class="sm-week-day-date">${d.date}</p>
+                  <p class="sm-week-day-date">${escapeHtml(d.date)}</p>
                 </div>
                 <span class="sm-status-pill ${d.status === 'Ingediend' || d.status === 'Afgevinkt door stagementor' ? 'sm-status--ok' : 'sm-status--pending'}">${d.status === 'Ingediend' ? '✓ Ingediend' : d.status === 'Afgevinkt door stagementor' ? '✓ Afgevinkt' : 'Nog niet ingediend'}</span>
               </div>

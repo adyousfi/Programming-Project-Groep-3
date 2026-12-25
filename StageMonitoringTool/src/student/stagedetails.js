@@ -1,3 +1,4 @@
+import escapeHtml from '../../backend/escapeHtml.js'; // B3.6 Output encoding
 import './stagedetails.css';
 
 export async function renderStagedetails(container, userName = 'Jan Janssens', stageData = null) {
@@ -85,46 +86,46 @@ export async function renderStagedetails(container, userName = 'Jan Janssens', s
                     </nav>
                 </div>
                 <div class="sidebar-bottom">
-                    <span class="sidebar-user-name">${userName}</span>
+                    <span class="sidebar-user-name">${escapeHtml(userName)}</span>
                     <a href="/" class="sidebar-logout">Uitloggen</a>
                 </div>
             </aside>
 
             <main class="stagedetails-main">
                 <h1 class="page-title">Stagedetails</h1>
-                <span class="status-badge ${statusClass}">${statusLabel}</span>
+                <span class="status-badge ${statusClass}">${escapeHtml(statusLabel)}</span>
 
                 <div class="details-card" id="details-card">
                     <div class="detail-section">
                         <h3 class="detail-label">Student</h3>
-                        <p class="detail-value">${studentNaam}</p>
+                        <p class="detail-value">${escapeHtml(studentNaam)}</p>
                     </div>
 
                     <div class="detail-section">
                         <h3 class="detail-label">Bedrijf</h3>
-                        <p class="detail-value">${bedrijfNaam}</p>
-                        <p class="detail-sub">${bedrijfAdres}</p>
+                        <p class="detail-value">${escapeHtml(bedrijfNaam)}</p>
+                        <p class="detail-sub">${escapeHtml(bedrijfAdres)}</p>
                     </div>
 
                     <div class="detail-section">
                         <h3 class="detail-label">Stagementor</h3>
-                        <p class="detail-value">${mentorNaam}</p>
-                        <p class="detail-sub">${mentorEmail}</p>
+                        <p class="detail-value">${escapeHtml(mentorNaam)}</p>
+                        <p class="detail-sub">${escapeHtml(mentorEmail)}</p>
                     </div>
 
                     <div class="detail-section">
                         <h3 class="detail-label">Toegewezen EhB-docent</h3>
-                        <p class="detail-value">${docentNaam}</p>
+                        <p class="detail-value">${escapeHtml(docentNaam)}</p>
                     </div>
 
                     <div class="detail-section">
                         <h3 class="detail-label">Periode</h3>
-                        <p class="detail-value">${startDatum} t/m ${eindDatum}</p>
+                        <p class="detail-value">${escapeHtml(startDatum)} t/m ${escapeHtml(eindDatum)}</p>
                     </div>
 
                     <div class="detail-section">
                         <h3 class="detail-label">Omschrijving van de opdracht</h3>
-                        <p class="detail-sub">${omschrijving}</p>
+                        <p class="detail-sub">${escapeHtml(omschrijving)}</p>
                     </div>
                 </div>
             </main>

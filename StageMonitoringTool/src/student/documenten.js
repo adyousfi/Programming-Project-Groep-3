@@ -1,3 +1,4 @@
+import escapeHtml from '../../backend/escapeHtml.js'; // B3.6 Output encoding
 import './documenten.css';
 
 export async function renderDocumenten(container) {
@@ -94,7 +95,7 @@ export async function renderDocumenten(container) {
                     </nav>
                 </div>
                 <div class="sidebar-bottom">
-                    <span class="sidebar-user-name">${userName}</span>
+                    <span class="sidebar-user-name">${escapeHtml(userName)}</span>
                     <a href="/" class="sidebar-logout">Uitloggen</a>
                 </div>
             </aside>
@@ -120,11 +121,11 @@ export async function renderDocumenten(container) {
                             ${adminDocs.map(d => `
                                 <div class="doc-list-item">
                                     <span class="doc-file-icon">&#128196;</span>
-                                    <span class="doc-file-name">${d.name}</span>
-                                    <span class="doc-file-date">${d.datum}</span>
+                                    <span class="doc-file-name">${escapeHtml(d.name)}</span>
+                                    <span class="doc-file-date">${escapeHtml(d.datum)}</span>
                                     <div class="doc-actions">
-                                        <a href="/api/documents/${d.id}/download" class="doc-download-btn" download>Downloaden</a>
-                                        ${!docValidated ? `<button type="button" class="doc-sign-btn" data-doc-id="${d.id}">Onderteken in app</button>` : ''}
+                                        <a href="/api/documents/${escapeHtml(d.id)}/download" class="doc-download-btn" download>Downloaden</a>
+                                        ${!docValidated ? `<button type="button" class="doc-sign-btn" data-doc-id="${escapeHtml(d.id)}">Onderteken in app</button>` : ''}
                                     </div>
                                 </div>
                             `).join('')}
@@ -158,9 +159,9 @@ export async function renderDocumenten(container) {
                             ${studentDocs.map(d => `
                                 <div class="doc-list-item">
                                     <span class="doc-file-icon">&#10003;</span>
-                                    <span class="doc-file-name">${d.name}</span>
-                                    <span class="doc-file-date">${d.datum}</span>
-                                    <a href="/api/documents/${d.id}/download" class="doc-download-btn" download>Bekijken</a>
+                                    <span class="doc-file-name">${escapeHtml(d.name)}</span>
+                                    <span class="doc-file-date">${escapeHtml(d.datum)}</span>
+                                    <a href="/api/documents/${escapeHtml(d.id)}/download" class="doc-download-btn" download>Bekijken</a>
                                 </div>
                             `).join('')}
                         </div>
@@ -169,9 +170,9 @@ export async function renderDocumenten(container) {
                             ${studentDocs.map(d => `
                                 <div class="doc-list-item">
                                     <span class="doc-file-icon">&#10003;</span>
-                                    <span class="doc-file-name">${d.name}</span>
-                                    <span class="doc-file-date">${d.datum}</span>
-                                    <a href="/api/documents/${d.id}/download" class="doc-download-btn" download>Bekijken</a>
+                                    <span class="doc-file-name">${escapeHtml(d.name)}</span>
+                                    <span class="doc-file-date">${escapeHtml(d.datum)}</span>
+                                    <a href="/api/documents/${escapeHtml(d.id)}/download" class="doc-download-btn" download>Bekijken</a>
                                 </div>
                             `).join('')}
                         </div>

@@ -1,3 +1,4 @@
+import escapeHtml from '../../backend/escapeHtml.js'; // B3.6 Output encoding
 import './goedgekeurd_student.css';
 
 export async function renderGoedgekeurdStudent(container, userName = 'Jan Janssens', stageData = null) {
@@ -151,7 +152,7 @@ export async function renderGoedgekeurdStudent(container, userName = 'Jan Jansse
                     </nav>
                 </div>
                 <div class="sidebar-bottom">
-                    <span class="sidebar-user-name">${userName}</span>
+                    <span class="sidebar-user-name">${escapeHtml(userName)}</span>
                     <a href="/" class="sidebar-logout">Uitloggen</a>
                 </div>
             </aside>
@@ -205,7 +206,7 @@ export async function renderGoedgekeurdStudent(container, userName = 'Jan Jansse
                             <span class="info-card-icon">&#128197;</span>
                         </div>
                         <div class="info-card-content">
-                            <span class="info-card-main">${startDatum} - ${eindDatum}</span>
+                            <span class="info-card-main">${escapeHtml(startDatum)} - ${escapeHtml(eindDatum)}</span>
                             <span class="info-card-sub">${stageData?.stageDetails?.start && stageData?.stageDetails?.einde ? 'Stage goedgekeurd' : 'Wacht op vastlegging'}</span>
                         </div>
                     </div>
@@ -227,8 +228,8 @@ export async function renderGoedgekeurdStudent(container, userName = 'Jan Jansse
                             <span class="info-card-icon">&#127970;</span>
                         </div>
                         <div class="info-card-content">
-                            <span class="info-card-main">${bedrijfNaam}</span>
-                            <span class="info-card-sub">${bedrijfAdres || 'Locatie nog niet opgegeven'}</span>
+                            <span class="info-card-main">${escapeHtml(bedrijfNaam)}</span>
+                            <span class="info-card-sub">${escapeHtml(bedrijfAdres || 'Locatie nog niet opgegeven')}</span>
                         </div>
                     </div>
                 </section>

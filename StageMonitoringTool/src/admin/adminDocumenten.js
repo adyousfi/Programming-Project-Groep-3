@@ -1,3 +1,4 @@
+import escapeHtml from '../../backend/escapeHtml.js'; // B3.6 Output encoding
 import './adminDocumenten.css';
 import './koppeldocent.css';
 import { renderAdmin } from './admin.js';
@@ -111,12 +112,12 @@ function renderTeVersturen(lijst) {
           ? `<tr><td colspan="5" style="padding:16px;color:#6b7280;">Geen studenten zonder contract.</td></tr>`
           : lijst.map(s => `
             <tr class="kp-rij--oranje">
-              <td>${s.naam || '-'}</td>
-              <td>${s.bedrijf || '-'}</td>
-              <td>${formatPeriode(s.stageDetails?.start, s.stageDetails?.einde)}</td>
+              <td>${escapeHtml(s.naam || '-')}</td>
+              <td>${escapeHtml(s.bedrijf || '-')}</td>
+              <td>${escapeHtml(formatPeriode(s.stageDetails?.start, s.stageDetails?.einde))}</td>
               <td><span class="kp-badge kp-badge--oranje">Contract te versturen</span></td>
               <td>
-                <button class="kp-btn kp-btn--toewijzen" data-id="${s.id}" data-actie="versturen">
+                <button class="kp-btn kp-btn--toewijzen" data-id="${escapeHtml(s.id)}" data-actie="versturen">
                   Contract versturen
                 </button>
               </td>
@@ -146,9 +147,9 @@ function renderWachtenOpStudent(lijst) {
           ? `<tr><td colspan="4" style="padding:16px;color:#6b7280;">Geen studenten in afwachting.</td></tr>`
           : lijst.map(s => `
             <tr class="kp-rij--wachten">
-              <td>${s.naam || '-'}</td>
-              <td>${s.bedrijf || '-'}</td>
-              <td>${formatPeriode(s.stageDetails?.start, s.stageDetails?.einde)}</td>
+              <td>${escapeHtml(s.naam || '-')}</td>
+              <td>${escapeHtml(s.bedrijf || '-')}</td>
+              <td>${escapeHtml(formatPeriode(s.stageDetails?.start, s.stageDetails?.einde))}</td>
               <td><span class="kp-badge kp-badge--wachten">Contract verstuurd — wachten op student</span></td>
             </tr>
           `).join('')}
@@ -177,13 +178,13 @@ function renderOntvangen(lijst) {
           ? `<tr><td colspan="5" style="padding:16px;color:#6b7280;">Geen ingediende contracten.</td></tr>`
           : lijst.map(s => `
             <tr>
-              <td>${s.naam || '-'}</td>
-              <td>${s.bedrijf || '-'}</td>
-              <td>${formatPeriode(s.stageDetails?.start, s.stageDetails?.einde)}</td>
+              <td>${escapeHtml(s.naam || '-')}</td>
+              <td>${escapeHtml(s.bedrijf || '-')}</td>
+              <td>${escapeHtml(formatPeriode(s.stageDetails?.start, s.stageDetails?.einde))}</td>
               <td><span class="kp-badge kp-badge--blauw">Ingediend door student</span></td>
               <td class="ad-acties-cel">
-                ${s.studentDoc ? `<a href="/api/documents/${s.studentDoc.id}/download" class="kp-btn kp-btn--downloaden" download>Downloaden</a>` : ''}
-                <button class="kp-btn kp-btn--toewijzen" data-id="${s.id}" data-actie="afchecken">Afchecken</button>
+                ${s.studentDoc ? `<a href="/api/documents/${escapeHtml(s.studentDoc.id)}/download" class="kp-btn kp-btn--downloaden" download>Downloaden</a>` : ''}
+                <button class="kp-btn kp-btn--toewijzen" data-id="${escapeHtml(s.id)}" data-actie="afchecken">Afchecken</button>
               </td>
             </tr>
           `).join('')}
@@ -211,9 +212,9 @@ function renderAfgecheckt(lijst) {
           ? `<tr><td colspan="4" style="padding:16px;color:#6b7280;">Geen afgecheckte studenten.</td></tr>`
           : lijst.map(s => `
             <tr>
-              <td>${s.naam || '-'}</td>
-              <td>${s.bedrijf || '-'}</td>
-              <td>${formatPeriode(s.stageDetails?.start, s.stageDetails?.einde)}</td>
+              <td>${escapeHtml(s.naam || '-')}</td>
+              <td>${escapeHtml(s.bedrijf || '-')}</td>
+              <td>${escapeHtml(formatPeriode(s.stageDetails?.start, s.stageDetails?.einde))}</td>
               <td><span class="kp-badge kp-badge--groen">Gevalideerd ✓</span></td>
             </tr>
           `).join('')}
@@ -246,12 +247,12 @@ function renderContractTeVersturen(lijst) {
           ? `<tr><td colspan="5" style="padding:16px;color:#6b7280;">Geen stages zonder bedrijfscontract.</td></tr>`
           : lijst.map(s => `
             <tr class="kp-rij--paars">
-              <td>${s.naam || '-'}</td>
-              <td>${s.bedrijf || '-'}</td>
-              <td>${formatPeriode(s.stageDetails?.start, s.stageDetails?.einde)}</td>
+              <td>${escapeHtml(s.naam || '-')}</td>
+              <td>${escapeHtml(s.bedrijf || '-')}</td>
+              <td>${escapeHtml(formatPeriode(s.stageDetails?.start, s.stageDetails?.einde))}</td>
               <td><span class="kp-badge kp-badge--paars">Contract te versturen</span></td>
               <td>
-                <button class="kp-btn kp-btn--paars" data-id="${s.id}" data-email="${s.bedrijfHrEmail || ''}" data-actie="contract-versturen">
+                <button class="kp-btn kp-btn--paars" data-id="${escapeHtml(s.id)}" data-email="${escapeHtml(s.bedrijfHrEmail || '')}" data-actie="contract-versturen">
                   Versturen naar bedrijf
                 </button>
               </td>
@@ -282,10 +283,10 @@ function renderContractWachten(lijst) {
           ? `<tr><td colspan="5" style="padding:16px;color:#6b7280;">Geen contracten in afwachting.</td></tr>`
           : lijst.map(s => `
             <tr class="kp-rij--wachten">
-              <td>${s.naam || '-'}</td>
-              <td>${s.bedrijf || '-'}</td>
-              <td>${formatPeriode(s.stageDetails?.start, s.stageDetails?.einde)}</td>
-              <td style="font-size:13px;color:#6b7280;">${s.bedrijf_email || '-'}</td>
+              <td>${escapeHtml(s.naam || '-')}</td>
+              <td>${escapeHtml(s.bedrijf || '-')}</td>
+              <td>${escapeHtml(formatPeriode(s.stageDetails?.start, s.stageDetails?.einde))}</td>
+              <td style="font-size:13px;color:#6b7280;">${escapeHtml(s.bedrijf_email || '-')}</td>
               <td><span class="kp-badge kp-badge--wachten">Wachten op handtekening</span></td>
             </tr>
           `).join('')}
@@ -314,12 +315,12 @@ function renderContractGetekend(lijst) {
           ? `<tr><td colspan="5" style="padding:16px;color:#6b7280;">Nog geen ondertekende contracten.</td></tr>`
           : lijst.map(s => `
             <tr>
-              <td>${s.naam || '-'}</td>
-              <td>${s.bedrijf || '-'}</td>
-              <td>${formatPeriode(s.stageDetails?.start, s.stageDetails?.einde)}</td>
+              <td>${escapeHtml(s.naam || '-')}</td>
+              <td>${escapeHtml(s.bedrijf || '-')}</td>
+              <td>${escapeHtml(formatPeriode(s.stageDetails?.start, s.stageDetails?.einde))}</td>
               <td><span class="kp-badge kp-badge--groen">Getekend ${s.signed_at ? new Date(s.signed_at).toLocaleDateString('nl-BE') : '-'}</span></td>
               <td>
-                <a href="/api/documents/${s.document_id}/download" class="kp-btn kp-btn--downloaden" download>
+                <a href="/api/documents/${escapeHtml(s.document_id)}/download" class="kp-btn kp-btn--downloaden" download>
                   Download
                 </a>
               </td>
@@ -745,6 +746,6 @@ export async function renderAdminDocumenten(app) {
     herrender();
   } catch (err) {
     document.getElementById('sectie-te-versturen').innerHTML =
-      `<p style="color:red;">Kan data niet laden: ${err.message}</p>`;
+      `<p style="color:red;">Kan data niet laden: ${escapeHtml(err.message)}</p>`;
   }
 }

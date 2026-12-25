@@ -1,3 +1,4 @@
+import escapeHtml from '../../backend/escapeHtml.js'; // B3.6 Output encoding
 import './formulier.css';
 import flatpickr from 'flatpickr';
 import 'flatpickr/dist/flatpickr.min.css';
@@ -30,7 +31,7 @@ export async function renderStageformulier(container) {
                         <div class="form-row">
                             <div class="form-group" style="width: 100%;">
                                 <label for="student-naam">Naam *</label>
-                                <input type="text" id="student-naam" value="${displayName}" readonly>
+                                <input type="text" id="student-naam" value="${escapeHtml(displayName)}" readonly>
                             </div>
                         </div>
                     </div>

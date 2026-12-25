@@ -1,3 +1,4 @@
+import escapeHtml from '../../backend/escapeHtml.js'; // B3.6 Output encoding
 import './feedback.css';
 
 export async function renderFeedback(container, user = null, stageData = null) {
@@ -44,7 +45,7 @@ export async function renderFeedback(container, user = null, stageData = null) {
                     </nav>
                 </div>
                 <div class="sidebar-bottom">
-                    <span class="sidebar-user-name">${displayName}</span>
+                    <span class="sidebar-user-name">${escapeHtml(displayName)}</span>
                     <a href="/" class="sidebar-logout">Uitloggen</a>
                 </div>
             </aside>
@@ -89,7 +90,7 @@ export async function renderFeedback(container, user = null, stageData = null) {
 
                 <div class="feedback-statusbar">
                     <span class="feedback-status-pill">Aanpassingen vereist</span>
-                    <p class="status-description">Je stagevoorstel voor <strong>${bedrijfNaam}</strong> heeft aanpassingen nodig. Bekijk de feedback hieronder.</p>
+                    <p class="status-description">Je stagevoorstel voor <strong>${escapeHtml(bedrijfNaam)}</strong> heeft aanpassingen nodig. Bekijk de feedback hieronder.</p>
                 </div>
 
                 <!-- Feedback card in het midden -->
@@ -100,7 +101,7 @@ export async function renderFeedback(container, user = null, stageData = null) {
 
                     <div class="feedback-box">
                         <h3>Feedback van de stagecommissie:</h3>
-                        <p class="feedback-text">${feedback}</p>
+                        <p class="feedback-text">${escapeHtml(feedback)}</p>
                     </div>
 
                     <div class="feedback-actions">

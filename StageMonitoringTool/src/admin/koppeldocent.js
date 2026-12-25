@@ -1,3 +1,4 @@
+import escapeHtml from '../../backend/escapeHtml.js'; // B3.6 Output encoding
 import './koppeldocent.css';
 import { renderAdmin } from './admin.js';
 import { renderAdminDocumenten } from './adminDocumenten.js'; // check pad!
@@ -142,9 +143,9 @@ function renderZonderDocent(lijst) {
                 .map(
                   s => `
           <tr class="kp-rij--oranje">
-            <td>${s.naam}</td>
-            <td>${s.bedrijf}</td>
-            <td>${s.periode}</td>
+            <td>${escapeHtml(s.naam)}</td>
+            <td>${escapeHtml(s.bedrijf)}</td>
+            <td>${escapeHtml(s.periode)}</td>
             <td>
               <span class="kp-badge kp-badge--oranje">
                 Geen docent toegewezen
@@ -152,7 +153,7 @@ function renderZonderDocent(lijst) {
             </td>
             <td>
               <button class="kp-btn kp-btn--toewijzen"
-                data-id="${s.id}" data-actie="toewijzen">
+                data-id="${escapeHtml(s.id)}" data-actie="toewijzen">
                 Docent toewijzen
               </button>
             </td>
@@ -194,18 +195,18 @@ function renderGekoppeld(lijst) {
                 .map(
                   s => `
           <tr>
-            <td>${s.naam}</td>
-            <td>${s.bedrijf}</td>
-            <td>${s.periode}</td>
-            <td>${s.docent}</td>
+            <td>${escapeHtml(s.naam)}</td>
+            <td>${escapeHtml(s.bedrijf)}</td>
+            <td>${escapeHtml(s.periode)}</td>
+            <td>${escapeHtml(s.docent)}</td>
             <td>
               <span class="kp-badge kp-badge--groen">
-                ${s.status}
+                ${escapeHtml(s.status)}
               </span>
             </td>
             <td>
               <button class="kp-btn kp-btn--wijzigen"
-                data-id="${s.id}" data-actie="wijzigen">
+                data-id="${escapeHtml(s.id)}" data-actie="wijzigen">
                 Wijzigen
               </button>
             </td>
@@ -240,18 +241,18 @@ function renderMentorBeheer(lijst) {
           ? `<tr><td colspan="6" style="padding:16px;color:#6b7280;">Geen stages met mentor gevonden.</td></tr>`
           : lijst.map(s => `
             <tr>
-              <td>${s.naam}</td>
-              <td>${s.bedrijf}</td>
-              <td>${s.periode}</td>
-              <td>${s.mentorNaam}<br><small style="color:#6b7280">${s.mentorEmail}</small></td>
+              <td>${escapeHtml(s.naam)}</td>
+              <td>${escapeHtml(s.bedrijf)}</td>
+              <td>${escapeHtml(s.periode)}</td>
+              <td>${escapeHtml(s.mentorNaam)}<br><small style="color:#6b7280">${escapeHtml(s.mentorEmail)}</small></td>
               <td>
                 <span class="kp-badge ${s.mentorActief ? 'kp-badge--groen' : 'kp-badge--oranje'}">
                   ${s.mentorActief ? 'Actief' : 'Inactief (pending)'}
                 </span>
               </td>
               <td style="display:flex;gap:6px;flex-wrap:wrap;">
-                ${!s.mentorActief ? `<button class="kp-btn kp-btn--toewijzen" data-mentor-id="${s.stagementor_id}" data-actie="activeer-mentor">Activeer mentor</button>` : ''}
-                <button class="kp-btn kp-btn--wijzigen" data-id="${s.id}" data-actie="wijzig-mentor">Wijzig mentor</button>
+                ${!s.mentorActief ? `<button class="kp-btn kp-btn--toewijzen" data-mentor-id="${escapeHtml(s.stagementor_id)}" data-actie="activeer-mentor">Activeer mentor</button>` : ''}
+                <button class="kp-btn kp-btn--wijzigen" data-id="${escapeHtml(s.id)}" data-actie="wijzig-mentor">Wijzig mentor</button>
               </td>
             </tr>
           `).join('')}
@@ -290,9 +291,9 @@ function openModal(stageId, actie) {
     beschikbareDocenten
       .map(
         d => `
-        <option value="${d.user_id}"
+        <option value="${escapeHtml(d.user_id)}"
           ${d.user_id === student.docent_id ? 'selected' : ''}>
-          ${d.first_name} ${d.last_name}
+          ${escapeHtml(d.first_name)} ${escapeHtml(d.last_name)}
         </option>
       `
       )
@@ -325,7 +326,7 @@ function setupKnoppen() {
 function openMentorModal(stageId) {
   const modal = document.getElementById('kp-mentor-modal');
   document.getElementById('kp-mentor-select').innerHTML = beschikbareMentors
-    .map(m => `<option value="${m.user_id}">${m.first_name} ${m.last_name}${!m.is_active ? ' (inactief)' : ''}</option>`)
+    .map(m => `<option value="${escapeHtml(m.user_id)}">${escapeHtml(m.first_name)} ${escapeHtml(m.last_name)}${!m.is_active ? ' (inactief)' : ''}</option>`)
     .join('');
   modal.dataset.stageId = stageId;
   modal.classList.add('active');
@@ -490,6 +491,6 @@ document.getElementById('navCompetenties').addEventListener('click', (e) => {
     herrender();
   } catch (err) {
     document.getElementById('sectie-zonder').innerHTML =
-      `<p style="color:red;">Kan data niet laden: ${err.message}</p>`;
+      `<p style="color:red;">Kan data niet laden: ${escapeHtml(err.message)}</p>`;
   }
 }

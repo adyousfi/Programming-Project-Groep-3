@@ -1,3 +1,4 @@
+import escapeHtml from '../../backend/escapeHtml.js'; // B3.6 Output encoding
 import './admin.css';
 import { renderKoppelingen } from './koppeldocent.js';
 import { renderAdminDocumenten } from './adminDocumenten.js';
@@ -219,14 +220,14 @@ export function renderAdmin(app) {
 
     tableBody.innerHTML = users.map(user => `
       <tr>
-        <td>${user.first_name} ${user.last_name}</td>
-        <td>${user.email}</td>
-        <td>${user.phone || '-'}</td>
-        <td><span class="role-badge">${roleDisplayMap[user.role] || user.role}</span></td>
+        <td>${escapeHtml(user.first_name)} ${escapeHtml(user.last_name)}</td>
+        <td>${escapeHtml(user.email)}</td>
+        <td>${escapeHtml(user.phone || '-')}</td>
+        <td><span class="role-badge">${escapeHtml(roleDisplayMap[user.role] || user.role)}</span></td>
         <td><span class="status-badge status-badge--${user.is_active !== false ? 'actief' : 'inactief'}">${user.is_active !== false ? 'Actief' : 'Inactief'}</span></td>
         <td class="actions">
-          <button class="btn-edit" data-id="${user.user_id}">Bewerken</button>
-          <button class="btn-toggle-active ${user.is_active !== false ? 'btn-deactivate' : 'btn-activate'}" data-id="${user.user_id}" data-active="${user.is_active !== false}">
+          <button class="btn-edit" data-id="${escapeHtml(user.user_id)}">Bewerken</button>
+          <button class="btn-toggle-active ${user.is_active !== false ? 'btn-deactivate' : 'btn-activate'}" data-id="${escapeHtml(user.user_id)}" data-active="${user.is_active !== false}">
             ${user.is_active !== false ? 'Deactiveren' : 'Activeren'}
           </button>
         </td>

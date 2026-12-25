@@ -1,3 +1,4 @@
+import escapeHtml from '../../backend/escapeHtml.js'; // B3.6 Output encoding
 import './afkeuring.css';
 
 export function renderAfkeuring(container, userName = '[Studentnaam]', stageData = null) {
@@ -19,7 +20,7 @@ export function renderAfkeuring(container, userName = '[Studentnaam]', stageData
                     </nav>
                 </div>
                 <div class="sidebar-bottom">
-                    <span class="sidebar-user-name">${userName}</span>
+                    <span class="sidebar-user-name">${escapeHtml(userName)}</span>
                     <a href="/" class="sidebar-logout">Uitloggen</a>
                 </div>
             </aside>
@@ -64,7 +65,7 @@ export function renderAfkeuring(container, userName = '[Studentnaam]', stageData
 
                 <div class="afkeuring-statusbar">
                     <span class="afkeuring-status-pill">Aanvraag afgekeurd</span>
-                    <p class="status-description">Je stagevoorstel voor <strong>${bedrijfNaam}</strong> is helaas afgekeurd door de stagecommissie.</p>
+                    <p class="status-description">Je stagevoorstel voor <strong>${escapeHtml(bedrijfNaam)}</strong> is helaas afgekeurd door de stagecommissie.</p>
                 </div>
 
                 <section class="afkeuring-card">
@@ -74,7 +75,7 @@ export function renderAfkeuring(container, userName = '[Studentnaam]', stageData
 
                     <div class="afkeuring-feedback-box">
                         <h3>Feedback van de stagecommissie:</h3>
-                        <p class="afkeuring-feedback-text">${feedback}</p>
+                        <p class="afkeuring-feedback-text">${escapeHtml(feedback)}</p>
                     </div>
 
                     <div class="afkeuring-actions">

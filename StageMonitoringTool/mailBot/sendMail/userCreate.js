@@ -1,3 +1,4 @@
+import escapeHtml from '../../backend/escapeHtml.js'; // B3.6 Output encoding
 // send-test.js
 import transporter from '../mailConnection.js';
 
@@ -50,7 +51,7 @@ async function createUserMail(userEmail, userName, setupToken) {
                     <tr>
                         <td style="padding: 40px 30px;">
                             <p style="font-size: 16px; line-height: 1.6; color: #4A4A4A; margin: 0 0 20px 0;">
-                                Hallo <strong>${userName}</strong>,
+                                Hallo <strong>${escapeHtml(userName)}</strong>,
                             </p>
                             <p style="font-size: 16px; line-height: 1.6; color: #4A4A4A; margin: 0 0 30px 0;">
                                 Geweldig nieuws! Jouw account is succesvol aangemaakt. Je kunt direct inloggen op ons platform met de onderstaande inloggegevens.
@@ -62,7 +63,7 @@ async function createUserMail(userEmail, userName, setupToken) {
                                         <table width="100%" border="0" cellspacing="0" cellpadding="0">
                                             <tr>
                                                 <td width="30%" style="font-size: 14px; color: #718096; padding-bottom: 10px; font-weight: bold;">E-mailadres:</td>
-                                                <td style="font-size: 14px; color: #1a202c; padding-bottom: 10px;">${userEmail}</td>
+                                                <td style="font-size: 14px; color: #1a202c; padding-bottom: 10px;">${escapeHtml(userEmail)}</td>
                                             </tr>
                                         </table>
                                     </td>
@@ -72,7 +73,7 @@ async function createUserMail(userEmail, userName, setupToken) {
                             <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 30px;">
                                 <tr>
                                     <td align="center">
-                                        <a href="${setupUrl}" target="_blank" style="background-color: #4A90E2; color: #ffffff; padding: 14px 30px; font-size: 16px; font-weight: bold; text-decoration: none; border-radius: 5px; display: inline-block; box-shadow: 0 2px 5px rgba(74,144,226,0.3);">
+                                        <a href="${escapeHtml(setupUrl)}" target="_blank" style="background-color: #4A90E2; color: #ffffff; padding: 14px 30px; font-size: 16px; font-weight: bold; text-decoration: none; border-radius: 5px; display: inline-block; box-shadow: 0 2px 5px rgba(74,144,226,0.3);">
                                             Wachtwoord Instellen
                                         </a>
                                     </td>

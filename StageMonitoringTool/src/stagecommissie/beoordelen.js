@@ -1,3 +1,4 @@
+import escapeHtml from '../../backend/escapeHtml.js'; // B3.6 Output encoding
 import './beoordelen.css';
 
 function statusLabel(status) {
@@ -24,41 +25,41 @@ function detailKaart(aanvraag, badgeStatus) {
     <div class="bd-card">
       <div class="bd-card-top">
         <div>
-          <h3 class="bd-card-functie">${aanvraag.functie}</h3>
-          <p class="bd-card-bedrijfnaam">${aanvraag.bedrijf.naam}</p>
+          <h3 class="bd-card-functie">${escapeHtml(aanvraag.functie)}</h3>
+          <p class="bd-card-bedrijfnaam">${escapeHtml(aanvraag.bedrijf.naam)}</p>
         </div>
-        <span class="bd-badge bd-badge--${badgeStatus}">${statusLabel(badgeStatus)}</span>
+        <span class="bd-badge bd-badge--${escapeHtml(badgeStatus)}">${escapeHtml(statusLabel(badgeStatus))}</span>
       </div>
       <div class="bd-sectie">
         <h4 class="bd-sectie-titel">Student</h4>
         <div class="bd-grid">
-          <p class="bd-veld"><span class="bd-label">Naam:</span> ${aanvraag.naam}</p>
-          <p class="bd-veld"><span class="bd-label">Email:</span> ${aanvraag.studentEmail}</p>
+          <p class="bd-veld"><span class="bd-label">Naam:</span> ${escapeHtml(aanvraag.naam)}</p>
+          <p class="bd-veld"><span class="bd-label">Email:</span> ${escapeHtml(aanvraag.studentEmail)}</p>
         </div>
       </div>
       <div class="bd-sectie">
         <h4 class="bd-sectie-titel">Bedrijf</h4>
         <div class="bd-grid">
-          <p class="bd-veld"><span class="bd-label">Naam:</span> ${aanvraag.bedrijf.naam}</p>
-          <p class="bd-veld"><span class="bd-label">Adres:</span> ${aanvraag.bedrijf.adres}</p>
-          <p class="bd-veld"><span class="bd-label">Email:</span> ${aanvraag.bedrijf.email}</p>
+          <p class="bd-veld"><span class="bd-label">Naam:</span> ${escapeHtml(aanvraag.bedrijf.naam)}</p>
+          <p class="bd-veld"><span class="bd-label">Adres:</span> ${escapeHtml(aanvraag.bedrijf.adres)}</p>
+          <p class="bd-veld"><span class="bd-label">Email:</span> ${escapeHtml(aanvraag.bedrijf.email)}</p>
         </div>
       </div>
       <div class="bd-sectie">
         <h4 class="bd-sectie-titel">Stagementor</h4>
         <div class="bd-grid">
-          <p class="bd-veld"><span class="bd-label">Naam:</span> ${aanvraag.stagementor.naam}</p>
-          <p class="bd-veld"><span class="bd-label">Email:</span> ${aanvraag.stagementor.email}</p>
+          <p class="bd-veld"><span class="bd-label">Naam:</span> ${escapeHtml(aanvraag.stagementor.naam)}</p>
+          <p class="bd-veld"><span class="bd-label">Email:</span> ${escapeHtml(aanvraag.stagementor.email)}</p>
         </div>
       </div>
       <div class="bd-sectie">
         <h4 class="bd-sectie-titel">Stage Details</h4>
         <p class="bd-veld bd-omschrijving-label">Omschrijving:</p>
-        <p class="bd-omschrijving">${aanvraag.stageDetails.omschrijving}</p>
+        <p class="bd-omschrijving">${escapeHtml(aanvraag.stageDetails.omschrijving)}</p>
         <div class="bd-grid bd-grid--3">
           <p class="bd-veld"><span class="bd-label">Start:</span> ${new Date(aanvraag.stageDetails.start).toLocaleDateString('nl-BE', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
           <p class="bd-veld"><span class="bd-label">Einde:</span> ${new Date(aanvraag.stageDetails.einde).toLocaleDateString('nl-BE', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
-          <p class="bd-veld"><span class="bd-label">Uren/week:</span> ${aanvraag.stageDetails.urenPerWeek}</p>
+          <p class="bd-veld"><span class="bd-label">Uren/week:</span> ${escapeHtml(aanvraag.stageDetails.urenPerWeek)}</p>
         </div>
       </div>
     </div>
@@ -84,7 +85,7 @@ export function renderBeoordelen(aanvraag, userName = 'Stagecommissie') {
         <h1 class="bd-header-title">Stage Monitoring Tool</h1>
         <div class="bd-header-right">
           <div class="bd-header-user">
-            <span class="bd-header-naam">${userName}</span>
+            <span class="bd-header-naam">${escapeHtml(userName)}</span>
             <span class="bd-header-rol">Stagecommissie</span>
           </div>
           <button class="bd-header-btn" id="bd-uitloggen">Uitloggen</button>
@@ -209,7 +210,7 @@ function toonHistoriek(aanvraag, beslissing, feedback, userName = 'Stagecommissi
         <h1 class="bd-header-title">Stage Monitoring Tool</h1>
         <div class="bd-header-right">
           <div class="bd-header-user">
-            <span class="bd-header-naam">${userName}</span>
+            <span class="bd-header-naam">${escapeHtml(userName)}</span>
             <span class="bd-header-rol">Stagecommissie</span>
           </div>
           <button class="bd-header-btn" id="bd-uitloggen">Uitloggen</button>
@@ -224,12 +225,12 @@ function toonHistoriek(aanvraag, beslissing, feedback, userName = 'Stagecommissi
         <div class="bd-card">
           <div class="bd-sectie">
             <h4 class="bd-sectie-titel">Beoordelingshistoriek</h4>
-            <div class="bd-historiek-box bd-historiek-box--${beslissing}">
+            <div class="bd-historiek-box bd-historiek-box--${escapeHtml(beslissing)}">
               <p class="bd-historiek-beslissing">
                 <strong>Beslissing:</strong>
-                <span class="bd-historiek-label--${beslissing}">${beslissingLabel(beslissing)}</span>
+                <span class="bd-historiek-label--${escapeHtml(beslissing)}">${escapeHtml(beslissingLabel(beslissing))}</span>
               </p>
-              ${feedback ? `<p class="bd-historiek-feedback-titel"><strong>Feedback van stagecommissie:</strong></p><p class="bd-historiek-feedback">${feedback}</p>` : ''}
+              ${feedback ? `<p class="bd-historiek-feedback-titel"><strong>Feedback van stagecommissie:</strong></p><p class="bd-historiek-feedback">${escapeHtml(feedback)}</p>` : ''}
             </div>
           </div>
         </div>
@@ -256,7 +257,7 @@ export function renderDetails(aanvraag, userName = 'Stagecommissie') {
         <h1 class="bd-header-title">Stage Monitoring Tool</h1>
         <div class="bd-header-right">
           <div class="bd-header-user">
-            <span class="bd-header-naam">${userName}</span>
+            <span class="bd-header-naam">${escapeHtml(userName)}</span>
             <span class="bd-header-rol">Stagecommissie</span>
           </div>
           <button class="bd-header-btn" id="bd-uitloggen">Uitloggen</button>
@@ -271,7 +272,7 @@ export function renderDetails(aanvraag, userName = 'Stagecommissie') {
         <div class="bd-card">
           <div class="bd-sectie">
             <h4 class="bd-sectie-titel">Beoordelingshistoriek</h4>
-            <p class="bd-historiek-tekst">${statusLabel(aanvraag.status)} zonder feedback</p>
+            <p class="bd-historiek-tekst">${escapeHtml(statusLabel(aanvraag.status))} zonder feedback</p>
           </div>
         </div>
 

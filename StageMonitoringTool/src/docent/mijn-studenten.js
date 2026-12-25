@@ -1,3 +1,4 @@
+import escapeHtml from '../../backend/escapeHtml.js'; // B3.6 Output encoding
 import './mijn-studenten.css';
 
 function getNow() {
@@ -186,14 +187,14 @@ function renderKaartAfwachting(s) {
     <div class="dc-card">
       <div class="dc-card-top">
         <div>
-          <h2 class="dc-card-naam">${s.naam}</h2>
-          <p class="dc-card-bedrijf">${s.bedrijf}</p>
+          <h2 class="dc-card-naam">${escapeHtml(s.naam)}</h2>
+          <p class="dc-card-bedrijf">${escapeHtml(s.bedrijf)}</p>
         </div>
         <span class="dc-badge dc-badge--afwachting">In afwachting van commissie</span>
       </div>
       <div class="dc-meta">
-        <span><strong>Mentor:</strong> ${s.mentor}</span>
-        <span><strong>Periode:</strong> ${s.periodeStart} – ${s.periodeEind}</span>
+        <span><strong>Mentor:</strong> ${escapeHtml(s.mentor)}</span>
+        <span><strong>Periode:</strong> ${escapeHtml(s.periodeStart)} – ${escapeHtml(s.periodeEind)}</span>
       </div>
       <p class="dc-mijlpalen-label">Mijlpalen</p>
       <div class="dc-mijlpalen">
@@ -214,21 +215,21 @@ function renderKaarten(lijst) {
     const logboekPercent = s.logboek && s.logboek.totaal > 0 ? Math.round((s.logboek.ingediend / s.logboek.totaal) * 100) : 0;
 
     return `
-      <div class="dc-card dc-card--clickable" data-student-id="${s.id}">
+      <div class="dc-card dc-card--clickable" data-student-id="${escapeHtml(s.id)}">
         <div class="dc-card-top">
           <div>
-            <h2 class="dc-card-naam">${s.naam}</h2>
-            <p class="dc-card-bedrijf">${s.bedrijf}</p>
+            <h2 class="dc-card-naam">${escapeHtml(s.naam)}</h2>
+            <p class="dc-card-bedrijf">${escapeHtml(s.bedrijf)}</p>
           </div>
           <div class="dc-badges">
             <span class="dc-badge dc-badge--${s.status === 'afgelopen' ? 'afgerond' : 'lopend'}">${s.status === 'afgelopen' ? 'Afgerond' : 'Lopend'}</span>
-            ${s.nieuwLogboek > 0 ? `<span class="dc-badge dc-badge--logboek">${s.nieuwLogboek} nieuw logboek</span>` : ''}
+            ${s.nieuwLogboek > 0 ? `<span class="dc-badge dc-badge--logboek">${escapeHtml(s.nieuwLogboek)} nieuw logboek</span>` : ''}
             ${s.finaleEvalReady ? '<span class="dc-badge dc-badge--evaluatie">Evaluatie gereed</span>' : ''}
           </div>
         </div>
         <div class="dc-meta">
-          <span><strong>Mentor:</strong> ${s.mentor}</span>
-          <span><strong>Periode:</strong> ${s.periodeStart} – ${s.periodeEind}</span>
+          <span><strong>Mentor:</strong> ${escapeHtml(s.mentor)}</span>
+          <span><strong>Periode:</strong> ${escapeHtml(s.periodeStart)} – ${escapeHtml(s.periodeEind)}</span>
         </div>
         <div class="dc-voortgang">
           <div class="dc-voortgang-rij">
@@ -250,9 +251,9 @@ function renderKaarten(lijst) {
           ${renderMijlpalen(s.mijlpalen)}
         </div>
         <div class="dc-card-footer">
-          <span class="dc-laatste-logboek">${s.laasteLogboek ? 'Laatste logboek: ' + s.laasteLogboek : 'Nog geen logboeken'}</span>
-          ${s.eindpunt ? `<span class="dc-badge dc-badge--eindpunt">Eindpunt: ${s.eindpunt}</span>` : ''}
-          <button class="dc-btn" data-id="${s.id}" data-student-id="${s.studentId}">Student Bekijken</button>
+          <span class="dc-laatste-logboek">${escapeHtml(s.laasteLogboek ? 'Laatste logboek: ' + s.laasteLogboek : 'Nog geen logboeken')}</span>
+          ${s.eindpunt ? `<span class="dc-badge dc-badge--eindpunt">Eindpunt: ${escapeHtml(s.eindpunt)}</span>` : ''}
+          <button class="dc-btn" data-id="${escapeHtml(s.id)}" data-student-id="${escapeHtml(s.studentId)}">Student Bekijken</button>
         </div>
       </div>
     `;
@@ -380,13 +381,13 @@ export async function renderMijnStudenten(app, user) {
           </nav>
         </div>
         <div class="dc-sidebar-bottom">
-          <span class="dc-user-name">Docent ${displayName}</span>
+          <span class="dc-user-name">Docent ${escapeHtml(displayName)}</span>
           <a href="/" class="dc-logout">Uitloggen</a>
         </div>
       </aside>
       <main class="dc-main">
         <h1 class="dc-main-title">Mijn Studenten</h1>
-        <p class="dc-main-sub">Welkom, Docent ${displayName}</p>
+        <p class="dc-main-sub">Welkom, Docent ${escapeHtml(displayName)}</p>
         <div class="dc-kaarten">
           ${studenten.length > 0 ? renderKaarten(actief) : '<p>Geen actieve stages gevonden.</p>'}
         </div>
