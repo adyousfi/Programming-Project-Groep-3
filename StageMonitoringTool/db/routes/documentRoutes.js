@@ -5,6 +5,7 @@ import fs from 'fs';
 import { randomUUID } from 'crypto';
 import { fileURLToPath } from 'url';
 import documentController from '../objectControllers/documentController.js';
+import { checkId } from '../../backend/checkId.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -47,6 +48,10 @@ const savePdf = async (req, res, next) => {
 };
 
 const router = express.Router();
+
+// B3.8 Every id in the URL must be a number
+router.param('id', checkId);
+router.param('stageId', checkId);
 
 // ── Existing routes ──────────────────────────────────────────────────────────
 

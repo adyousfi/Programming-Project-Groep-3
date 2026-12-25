@@ -4,8 +4,12 @@ import stageController from '../objectControllers/stageController.js';
 import docentController from '../userControllers/docentController.js';
 import requireRole from '../../backend/auth/requireRole.js';
 import { ROLES } from '../userModel/user.js';
+import { checkId } from '../../backend/checkId.js';
 
 const router = express.Router();
+
+// B3.8 Every id in the URL must be a number
+router.param('id', checkId);
 
 router.get('/', (req, res) => {
   res.json({ status: "API is working perfectly!" });
