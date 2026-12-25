@@ -189,9 +189,10 @@ const loginUser = async (req, res, next) => {
             httpOnly: true,
             maxAge: 1000 * 60 * 60,
             sameSite: 'lax',
+            // C3.3 Secure defaults: only send the cookie over https in production
             secure: process.env.NODE_ENV === 'production',
-
         });
+
         res.json({
             success: true,
             message: 'Login succesvol',
