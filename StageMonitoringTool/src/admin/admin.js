@@ -278,6 +278,7 @@ export function renderAdmin(app) {
       const response = await fetch(`${API_URL}/toggle-user-active/${userId}`, { method: 'PATCH' });
       const result = await response.json();
       if (response.ok) {
+        if (result.mailSent === false) alert(result.msg);
         loadUsers();
       } else {
         alert('Fout: ' + (result.msg || 'Onbekende fout'));
@@ -432,7 +433,7 @@ export function renderAdmin(app) {
       if (response.ok) {
         modal.classList.remove('active');
         form.reset();
-        alert('Gebruiker succesvol aangemaakt!');
+        alert(result.mailSent === false ? result.msg : 'Gebruiker succesvol aangemaakt!');
         loadUsers();
       } else {
         alert('Fout bij het aanmaken: ' + (result.msg || 'Onbekende fout'));

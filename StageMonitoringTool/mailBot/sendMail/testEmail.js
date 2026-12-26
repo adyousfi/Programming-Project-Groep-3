@@ -3,7 +3,7 @@ import transporter from '../mailConnection.js';
 
 // Definieer de e-mailopties
 const mailOptions = {
-  from: '"Je Naam of Bedrijf" <stageatehb@gmail.com>', // Afzender (moet vaak matchen met de auth user)
+  from: { name: 'Je Naam of Bedrijf', address: process.env.MAIL_USER }, // Afzender (moet vaak matchen met de auth user)
   to: 'jon.hysenaj@student.ehb.be',                         // Ontvanger
   subject: 'Dit is een test e-mail!',                  // Onderwerp
   text: 'Hallo! Dit is een simpele tekstversie van de mail.', // Tekstversie

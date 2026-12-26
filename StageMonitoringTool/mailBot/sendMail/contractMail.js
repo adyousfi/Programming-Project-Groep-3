@@ -6,7 +6,7 @@ import transporter from '../mailConnection.js';
  */
 export async function sendContractToSign(hrEmail, signingUrl, studentNaam, bedrijfNaam) {
     const mailOptions = {
-        from: '"Stage@EHB" <stageatehb@gmail.com>',
+        from: { name: 'Stage@EHB', address: process.env.MAIL_USER },
         to: hrEmail,
         subject: `Stagecontract ter ondertekening - ${studentNaam}`,
         text: `Geachte HR-verantwoordelijke,\n\nU ontvangt dit bericht omdat uw bedrijf (${bedrijfNaam}) een stagecontract dient te ondertekenen voor student ${studentNaam}.\n\nKlik op de volgende link om het document te bekijken en te ondertekenen:\n${signingUrl}\n\nMet vriendelijke groeten,\nStage@EHB`,
@@ -109,7 +109,7 @@ export async function sendContractToSign(hrEmail, signingUrl, studentNaam, bedri
 export async function sendDocumentUploadedToStudent(studentEmail, studentNaam, bedrijfNaam) {
     const loginUrl = 'http://localhost:5173/login';
     const mailOptions = {
-        from: '"Stage@EHB" <stageatehb@gmail.com>',
+        from: { name: 'Stage@EHB', address: process.env.MAIL_USER },
         to: studentEmail,
         subject: `Nieuw document te verwerken - ${bedrijfNaam}`,
         text: `Beste ${studentNaam},\n\nEr is een nieuw document klaargezet voor jouw stage bij ${bedrijfNaam}.\nLog in op het platform om het document te bekijken, in te vullen en opnieuw op te laden.\n\n${loginUrl}\n\nMet vriendelijke groeten,\nStage@EHB`,
@@ -177,7 +177,7 @@ export async function sendDocumentUploadedToStudent(studentEmail, studentNaam, b
  */
 export async function sendSignedNotification(adminEmail, studentNaam, bedrijfNaam, downloadUrl) {
     const mailOptions = {
-        from: '"Stage@EHB" <stageatehb@gmail.com>',
+        from: { name: 'Stage@EHB', address: process.env.MAIL_USER },
         to: adminEmail,
         subject: `Contract ondertekend - ${studentNaam}`,
         text: `Het stagecontract voor ${studentNaam} (${bedrijfNaam}) werd zojuist ondertekend door het bedrijf.\n\nDownload het ondertekend document via:\n${downloadUrl}`,

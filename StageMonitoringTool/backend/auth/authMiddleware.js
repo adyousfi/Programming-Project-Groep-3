@@ -1,9 +1,12 @@
+import 'dotenv/config'; // load .env before JWT_SECRET is read
 import jwt from 'jsonwebtoken';
 
 const TOKEN_EXPIRY = '1h';
 
-function getSecret() {
-  return process.env.JWT_SECRET || 'dev-secret-key-change-in-production';
+// A4 Secrets management: no fallback value, the server does not start without a secret
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET?.trim()) {
+  throw new Error('Configuration error: JWT_SECRET is missing or empty. Set it in .env (see .env.example).');
 }
 
 export function generateToken(user) {
@@ -15,13 +18,13 @@ export function generateToken(user) {
       last_name: user.last_name,
       role: user.role,
     },
-    getSecret(),
+    JWT_SECRET,
     { expiresIn: TOKEN_EXPIRY }
   );
 }
 
 export function verifyToken(token) {
-  return jwt.verify(token, getSecret());
+  return jwt.verify(token, JWT_SECRET);
 }
 
 export default function authMiddleware(req, res, next) {

@@ -4,29 +4,17 @@ configDotenv();
  
 //initialising the connection with the database
 //MySQL
-const sequelize = new Sequelize(process.env.DB, process.env.USER, process.env.PASSWORD, {
+// A4 Secrets management: database settings have their own names (USER is set by macOS and Linux)
+const required = ['DB_NAME', 'DB_USER'];
+if (process.env.NODE_ENV === 'production') required.push('DB_PASSWORD'); // empty only in local development
+const missing = required.filter((name) => !process.env[name]?.trim());
+if (missing.length > 0) {
+  throw new Error(`Configuration error: ${missing.join(', ')} missing or blank. Set it in .env (see .env.example).`);
+}
+const sequelize = new Sequelize(process.env.DB_NAME, process.env.DB_USER, process.env.DB_PASSWORD, {
   host: 'localhost',
   dialect: 'mysql'
 });
- 
-// Azure
-// const sequelize = new Sequelize(
-//   'programmingproject3',
-//   'programmingproject3',
-//   'EhbProjectGroep3',
-//   {
-//     host: 'programmingproject3.database.windows.net', // Found in Azure portal
-//     dialect: 'mssql',
-//     port: 1433,                                    // Default Azure SQL port
-//     dialectOptions: {
-//       options: {
-//         encrypt: true,                             // CRITICAL: Azure SQL requires this
-//         trustServerCertificate: true,              // Set to true only if using self-signed certs in dev
-//         connectTimeout: 60000
-//       }
-//     },
-//   }
-// );
  
 //making the connection with the database
 const run = async () => {
