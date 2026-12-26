@@ -7,7 +7,6 @@
     "sendTestEmail": "node mailBot/sendMail/testEmail.js",
     "testServer": "node backend/server.js",
     "testExpress": "node express/express.js",
-    "testdbAzure": "node db/testConnection/testdbAzure",
     "testdbMysql": "node db/testConnection/testdbMysql",
     "startdb": "node db/maindb.js",
     "start": "concurrently \"node backend/server.js\" \"vite\"",
