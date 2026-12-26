@@ -40,7 +40,7 @@ async function createActivationMail(userEmail, userName, role) {
     }
 
     const mailOptions = {
-        from: '"Stage@EHB" <stageatehb@gmail.com>',
+        from: { name: 'Stage@EHB', address: process.env.MAIL_USER },
         to: userEmail,
         subject: subjectText,
         text: `Hallo ${userName}! ${roleText} Je kan inloggen via de website.`, // Fallback
@@ -146,8 +146,10 @@ async function createActivationMail(userEmail, userName, role) {
         const info = await transporter.sendMail(mailOptions);
         console.log(`E-mail succesvol verzonden naar rol: ${role}`);
         console.log('Bericht ID:', info.messageId);
+        return true;
     } catch (error) {
-        console.error(`Er is iets misgegaan bij het verzenden naar ${role}:`, error);
+        console.error(`Er is iets misgegaan bij het verzenden naar ${role}:`, error.message);
+        return false;
     }
 }
 export default createActivationMail;

@@ -6,7 +6,7 @@ import transporter from '../mailConnection.js';
 async function createUserMail(userEmail, userName, setupToken) {
     const setupUrl = `http://localhost:5173/?role=set_password&token=${setupToken}`;
     const mailOptions = {
-        from: '"Stage@EHB" <stageatehb@gmail.com>', // Afzender (moet vaak matchen met de auth user)
+        from: { name: 'Stage@EHB', address: process.env.MAIL_USER }, // Afzender (moet vaak matchen met de auth user)
         to: userEmail,                         // Ontvanger
         subject: 'Jouw account is aangemaakt',                  // Onderwerp
         text: `Hallo ${userName}! Jouw account is aangemaakt. Klik op de volgende link om je wachtwoord in te stellen: ${setupUrl}`, // Tekstversie (fallback)
@@ -112,8 +112,10 @@ async function createUserMail(userEmail, userName, setupToken) {
         const info = await transporter.sendMail(mailOptions);
         console.log('E-mail succesvol verzonden!');
         console.log('Bericht ID:', info.messageId);
+        return true;
     } catch (error) {
-        console.error('Er is iets misgegaan bij het verzenden:', error);
+        console.error('Er is iets misgegaan bij het verzenden:', error.message);
+        return false;
     }
 }
 

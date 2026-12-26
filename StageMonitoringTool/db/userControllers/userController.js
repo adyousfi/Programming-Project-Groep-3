@@ -52,9 +52,10 @@ const createUser = async (req, res, next) => {
         default:
             console.log(`No sub-profile table created for role: ${role}`);
     }
-        await createUserMail(email, first_name, setupToken, role);
+        const mailSent = await createUserMail(email, first_name, setupToken, role);
         return res.status(200).json({
-            msg: "User created successfully",
+            msg: mailSent ? "User created successfully" : "Gebruiker aangemaakt, maar de e-mail kon niet worden verzonden.",
+            mailSent,
             data: await User.findByPk(user.user_id) // B3.2 without the secret fields
         });
     } catch (error) {
@@ -162,10 +163,13 @@ const toggleUserActive = async (req, res, next) => {
         const user = await User.findByPk(id);
         if (!user) return res.status(404).json({ msg: 'Gebruiker niet gevonden' });
         await user.update({ is_active: !user.is_active });
+        let mailSent;
         if(user.is_active){
-            await createActivationMail(user.email, user.first_name, user.role);
+            mailSent = await createActivationMail(user.email, user.first_name, user.role);
         }
-        return res.status(200).json({ msg: user.is_active ? 'Account geactiveerd' : 'Account gedeactiveerd', is_active: user.is_active });
+        let msg = user.is_active ? 'Account geactiveerd' : 'Account gedeactiveerd';
+        if (mailSent === false) msg += ', maar de e-mail kon niet worden verzonden.';
+        return res.status(200).json({ msg, mailSent, is_active: user.is_active });
         
     } catch (error) {
         console.error('Error toggling user active:', error);
