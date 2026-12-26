@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1180" viewBox="0 0 1700 1180" font-family="Liberation Sans, Arial">
+<defs><marker id="a" markerWidth="14" markerHeight="12" refX="12" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0L13,6L0,12Z" fill="#475569"/></marker></defs>
+<rect width="1700" height="1180" fill="#fff"/>
+<polyline fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#a)" points="250.0,250.0 752.0,250.0"/>
+<polyline fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#a)" points="734.0,315.0 250.0,315.0"/>
+<polyline fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#a)" points="250.0,485.0 709.3,485.0"/>
+<polyline fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#a)" points="705.8,550.0 250.0,550.0"/>
+<polyline fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#a)" points="250.0,720.0 709.7,720.0"/>
+<polyline fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#a)" points="716.4,785.0 250.0,785.0"/>
+<polyline fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#a)" points="250.0,955.0 753.7,955.0"/>
+<polyline fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#a)" points="782.3,1020.0 250.0,1020.0"/>
+<polyline fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#a)" points="1450.0,290.0 959.9,290.0"/>
+<polyline fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#a)" points="974.2,355.0 1450.0,355.0"/>
+<polyline fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#a)" points="1450.0,575.0 994.8,575.0"/>
+<polyline fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#a)" points="994.5,640.0 1450.0,640.0"/>
+<polyline fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#a)" points="1450.0,860.0 971.3,860.0"/>
+<polyline fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#a)" points="955.7,925.0 1450.0,925.0"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="11 8" points="690.0,125.0 690.0,880.0"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="11 8" points="675.0,893.0 690.0,893.0 690.0,1040.0 675.0,1040.0"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="11 8" points="1010.0,125.0 1010.0,700.0"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="11 8" points="1436.0,800.0 1676.0,800.0 1676.0,970.0 1436.0,970.0 1436.0,800.0"/>
+<polyline fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#a)" points="520.0,1141.0 580.0,1141.0"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="11 8" points="740.0,1141.0 800.0,1141.0"/>
+<ellipse cx="850.0" cy="600.0" rx="145.0" ry="475.0" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+<text x="850.0" y="565.0" font-size="24" font-weight="bold" fill="#0f172a" text-anchor="middle">P0</text>
+<text x="850.0" y="593.0" font-size="24" font-weight="bold" fill="#0f172a" text-anchor="middle">Stage</text>
+<text x="850.0" y="621.0" font-size="24" font-weight="bold" fill="#0f172a" text-anchor="middle">Monitoring</text>
+<text x="850.0" y="649.0" font-size="24" font-weight="bold" fill="#0f172a" text-anchor="middle">Tool</text>
+<rect x="40" y="200.0" width="210" height="150.0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="145.0" y="282.0" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="middle">E1 Student</text>
+<rect x="40" y="435.0" width="210" height="150.0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="145.0" y="505.0" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="middle">E2 Internship</text>
+<text x="145.0" y="529.0" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="middle">Mentor</text>
+<rect x="40" y="670.0" width="210" height="150.0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="145.0" y="752.0" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="middle">E3 Lecturer</text>
+<rect x="40" y="905.0" width="210" height="150.0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="145.0" y="975.0" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="middle">E6 Company</text>
+<text x="145.0" y="999.0" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="middle">/ HR</text>
+<rect x="1450" y="240.0" width="210" height="150.0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="1555.0" y="310.0" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="middle">E4 Internship</text>
+<text x="1555.0" y="334.0" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="middle">Committee</text>
+<rect x="1450" y="525.0" width="210" height="150.0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="1555.0" y="595.0" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="middle">E5</text>
+<text x="1555.0" y="619.0" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="middle">Administrator</text>
+<rect x="1450" y="810.0" width="210" height="150.0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="1555.0" y="880.0" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="middle">E7 Gmail</text>
+<text x="1555.0" y="904.0" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="middle">mail server</text>
+<rect x="40" y="1125.0" width="48" height="32.0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+<ellipse cx="297.0" cy="1141.0" rx="17.0" ry="16.0" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+<text x="850.0" y="44.0" font-size="30" font-weight="bold" fill="#0f172a" text-anchor="middle">DFD Level 0 – Context Diagram</text>
+<text x="850.0" y="74.0" font-size="17" font-weight="normal" fill="#475569" text-anchor="middle">Verified against the source code (26 December 2026)</text>
+<text x="469.5" y="241.0" font-size="17" font-weight="normal" fill="#0f172a" text-anchor="middle">Credentials, internship, documents, logbook, scores</text>
+<text x="469.5" y="306.0" font-size="17" font-weight="normal" fill="#0f172a" text-anchor="middle">Session, status, documents, logbook, evaluations</text>
+<text x="469.5" y="476.0" font-size="17" font-weight="normal" fill="#0f172a" text-anchor="middle">Credentials, scores, feedback, week approval</text>
+<text x="469.5" y="541.0" font-size="17" font-weight="normal" fill="#0f172a" text-anchor="middle">Session, students, logbooks, documents, evaluations</text>
+<text x="469.5" y="711.0" font-size="17" font-weight="normal" fill="#0f172a" text-anchor="middle">Credentials, evaluations, feedback</text>
+<text x="469.5" y="776.0" font-size="17" font-weight="normal" fill="#0f172a" text-anchor="middle">Session, students, logbooks, documents, evaluations</text>
+<text x="469.5" y="946.0" font-size="17" font-weight="normal" fill="#0f172a" text-anchor="middle">Signing token, drawn signature</text>
+<text x="469.5" y="1011.0" font-size="17" font-weight="normal" fill="#0f172a" text-anchor="middle">Signing page, contract PDF</text>
+<text x="1230.5" y="281.0" font-size="17" font-weight="normal" fill="#0f172a" text-anchor="middle">Credentials, decisions, feedback</text>
+<text x="1230.5" y="346.0" font-size="17" font-weight="normal" fill="#0f172a" text-anchor="middle">Session, internship applications</text>
+<text x="1230.5" y="566.0" font-size="17" font-weight="normal" fill="#0f172a" text-anchor="middle">Credentials, users, links, documents, competencies</text>
+<text x="1230.5" y="631.0" font-size="17" font-weight="normal" fill="#0f172a" text-anchor="middle">Session, users, internships, documents, competencies</text>
+<text x="1230.5" y="851.0" font-size="17" font-weight="normal" fill="#0f172a" text-anchor="middle">SMTP response</text>
+<text x="1230.5" y="916.0" font-size="17" font-weight="normal" fill="#0f172a" text-anchor="middle">Email message, SMTP login (TLS)</text>
+<text x="690.0" y="112.0" font-size="18" font-weight="bold" fill="#b91c1c" text-anchor="middle">TB1: Internet | Server</text>
+<text x="480.0" y="1080.0" font-size="18" font-weight="bold" fill="#b91c1c" text-anchor="middle">TB4: public signing link, token only</text>
+<text x="1010.0" y="112.0" font-size="18" font-weight="bold" fill="#b91c1c" text-anchor="middle">TB1: Internet | Server</text>
+<text x="1556.0" y="1000.0" font-size="18" font-weight="bold" fill="#b91c1c" text-anchor="middle">TB3: server | Gmail</text>
+<text x="100.0" y="1148.0" font-size="17" font-weight="normal" fill="#0f172a" text-anchor="start">External entity</text>
+<text x="340.0" y="1148.0" font-size="17" font-weight="normal" fill="#0f172a" text-anchor="start">Process</text>
+<text x="590.0" y="1148.0" font-size="17" font-weight="normal" fill="#0f172a" text-anchor="start">Data flow</text>
+<text x="810.0" y="1148.0" font-size="17" font-weight="normal" fill="#0f172a" text-anchor="start">Trust boundary</text></svg>
