@@ -34,16 +34,14 @@ function currentUser(req) {
 }
 
 export default function securityLogger(req, res, next) {
-
-  // Login: look at the answer of the login route (never at the password)
   const path = safePath(req.originalUrl);
   const route = routePath(path);
 
   // Login: look at the answer of the login route (never at the password)
   if (req.method === 'POST' && route === '/login') {
-  const originalJson = res.json.bind(res);
-  res.json = (body) => {
-            // Tell the login rate limiter if this attempt worked (C3.2)
+    const originalJson = res.json.bind(res);
+    res.json = (body) => {
+      // Tell the login rate limiter if this attempt worked (C3.2)
       res.locals.loginSuccess = Boolean(body?.success);
       if (res.statusCode < 400) {
         const email = req.body?.email;
@@ -68,10 +66,10 @@ export default function securityLogger(req, res, next) {
       logSecurity('ERROR', 'SERVER_ERROR', { ...base, status: res.statusCode });
     } else if (res.statusCode < 400) {
       const match = SECURITY_EVENTS.find((e) => e.method === req.method && e.pattern.test(route));
-    if (match) {
-    logSecurity('INFO', match.event, base);
-    if (match.event === 'USER_UPDATED' && req.body?.role) {
-    logSecurity('INFO', 'USER_ROLE_SAVED', { ...base, newRole: req.body.role });
+      if (match) {
+        logSecurity('INFO', match.event, base);
+        if (match.event === 'USER_UPDATED' && req.body?.role) {
+          logSecurity('INFO', 'USER_ROLE_SAVED', { ...base, newRole: req.body.role });
         }
       }
     }
