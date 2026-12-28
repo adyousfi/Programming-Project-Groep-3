@@ -14,9 +14,14 @@ const SECURITY_EVENTS = [
   { method: 'POST', pattern: /^\/api\/documents\/(sign\/[^/]+|student-sign\/\d+)$/, event: 'DOCUMENT_SIGNED' },
 ];
 
-// Never log tokens that are part of a URL
+// Never log tokens that are part of a URL (also when the URL has capital letters)
 function safePath(url) {
-  return url.split('?')[0].replace(/\/(sign|download-token)\/[^/]+/, '/$1/[hidden]');
+  return url.split('?')[0].replace(/\/(sign|download-token)\/[^/]+/i, '/$1/[hidden]');
+}
+
+// T18 Express treats /LOGIN and /login/ the same as /login, so we compare the same way
+function routePath(path) {
+  return path.toLowerCase().replace(/\/+$/, '') || '/';
 }
 
 // Who did it? Read the e-mail from the login cookie, if there is a valid one
@@ -29,12 +34,15 @@ function currentUser(req) {
 }
 
 export default function securityLogger(req, res, next) {
-  const path = safePath(req.originalUrl);
 
   // Login: look at the answer of the login route (never at the password)
-  if (req.method === 'POST' && path === '/login') {
-    const originalJson = res.json.bind(res);
-    res.json = (body) => {
+  const path = safePath(req.originalUrl);
+  const route = routePath(path);
+
+  // Login: look at the answer of the login route (never at the password)
+  if (req.method === 'POST' && route === '/login') {
+  const originalJson = res.json.bind(res);
+  res.json = (body) => {
             // Tell the login rate limiter if this attempt worked (C3.2)
       res.locals.loginSuccess = Boolean(body?.success);
       if (res.statusCode < 400) {
@@ -59,11 +67,11 @@ export default function securityLogger(req, res, next) {
     } else if (res.statusCode >= 500) {
       logSecurity('ERROR', 'SERVER_ERROR', { ...base, status: res.statusCode });
     } else if (res.statusCode < 400) {
-      const match = SECURITY_EVENTS.find((e) => e.method === req.method && e.pattern.test(path));
-      if (match) {
-        logSecurity('INFO', match.event, base);
-        if (match.event === 'USER_UPDATED' && req.body?.role) {
-          logSecurity('INFO', 'USER_ROLE_SAVED', { ...base, newRole: req.body.role });
+      const match = SECURITY_EVENTS.find((e) => e.method === req.method && e.pattern.test(route));
+    if (match) {
+    logSecurity('INFO', match.event, base);
+    if (match.event === 'USER_UPDATED' && req.body?.role) {
+    logSecurity('INFO', 'USER_ROLE_SAVED', { ...base, newRole: req.body.role });
         }
       }
     }
