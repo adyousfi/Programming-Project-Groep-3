@@ -69,13 +69,9 @@ const competentie = await Competentie.findByPk(competentie_id);
 
     return res.status(200).json({ msg: 'Competentie bijgewerkt', data: competentie });
   } catch (error) {
+    // C3.4 Fail securely: the details stay in the server log, never to the user
     console.error('Error updating competentie:', error);
-    return res.status(500).json({
-      msg: 'something went wrong while updating competentie',
-      debug: error?.message ?? String(error),
-      name: error?.name,
-      stack: error?.stack,
-    });
+    return res.status(500).json({ msg: 'something went wrong while updating competentie' });
   }
 };
 
@@ -135,10 +131,8 @@ const createCompetentieMetRubrieken = async (req, res, next) => {
   } catch (error) {
     await t.rollback();
     console.error('Error creating competentie with rubrieken:', error);
-    return res.status(500).json({
-      msg: 'something went wrong while creating competentie',
-      debug: error?.message ?? String(error),
-    });
+        // C3.4 Fail securely: the details stay in the server log, never to the user
+    return res.status(500).json({ msg: 'something went wrong while creating competentie' });
   }
 };
 
@@ -163,8 +157,8 @@ const deleteCompetentie = async (req, res, next) => {
     return res.status(200).json({ msg: 'Competentie verwijderd' });
   } catch (error) {
     console.error('Error deleting competentie:', error);
-    return res.status(500).json({ msg: 'Verwijderen mislukt', debug: error?.message ?? String(error) });
-  }
+    // C3.4 Fail securely: the details stay in the server log, never to the user
+    return res.status(500).json({ msg: 'Verwijderen mislukt' });  }
 };
 
 const getAllCompetentiesMetRubrieken = async (req, res, next) => {
